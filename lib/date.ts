@@ -7,7 +7,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  */
 function taipeiDate(d: Date): string {
   // en-CA happens to format dates as YYYY-MM-DD
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei" }).format(d);
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei" }).format(
+    d,
+  );
 }
 
 /**
@@ -24,4 +26,12 @@ export function todayTaipei(): string {
  */
 export function tomorrowTaipei(): string {
   return taipeiDate(new Date(Date.now() + DAY_MS));
+}
+
+/**
+ * Yesterday's Taipei date, for flushing the misses.
+ * @returns Yesterday's Taipei date as YYYY-MM-DD.
+ */
+export function yesterdayTaipei(): string {
+  return taipeiDate(new Date(Date.now() - DAY_MS));
 }

@@ -1,7 +1,15 @@
-import { tomorrowTaipei } from "@/lib/date";
+import { tomorrowTaipei, yesterdayTaipei } from "@/lib/date";
 import { fillEmptySlots } from "@/lib/schedule";
 import { seedDay } from "@/lib/seed";
+import { flushMisses } from "@/lib/misses";
 
+/**
+ * Nightly job, called by Vercel Cron with "Authorization: Bearer <CRON_SECRET>".
+ * Schedules and seeds tomorrow first, then saves yesterday's misses;
+ * a failed flush is reported in the response and never blocks tomorrow's questions.
+ * @param request - The incoming GET request.
+ * @returns 200 with each job's report lines, 401 without the right secret, 500 if CRON_SECRET is unset.
+ */
 export async function GET(request: Request) {
   const auth = request.headers.get("authorization");
 
@@ -17,7 +25,14 @@ export async function GET(request: Request) {
   const schedule = await fillEmptySlots(tmr);
   const seed = await seedDay(tmr);
 
-  return Response.json({ date: tmr, schedule, seed });
-}
+  const yesterday = yesterdayTaipei();
+  let misses: string[];
+  try {
+    misses = await flushMisses(yesterday);
+  } catch (err) {
+    console.error(err);
+    misses = [`failed: ${err instanceof Error ? err.message : String(err)}`];
+  }
 
- 
+  return Response.json({ date: tmr, schedule, seed, misses });
+}
