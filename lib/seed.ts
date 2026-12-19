@@ -69,7 +69,11 @@ export async function seedSlot(date: string, slot: number): Promise<string> {
   for (const al of als) {
     if (!(String(al.aid) in canonicalObj)) continue; // skip aliases of unapproved answers
     aliasObj[al.normalized] = String(al.aid);
-    if (al.pinyin && !(al.pinyin in pinyinObj)) {
+    if (
+      al.pinyin &&
+      !(al.pinyin in pinyinObj) &&
+      /\p{Script=Han}/u.test(al.normalized)
+    ) {
       pinyinObj[al.pinyin] = String(al.aid);
     }
   }

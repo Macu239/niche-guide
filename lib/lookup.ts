@@ -30,6 +30,9 @@ async function checkGuess(
   // exact alias first; pinyin only when there is no exact match
   let id = await redis.hget<string>(k.aliases, normalized);
   if (id === null) {
+    if(!/\p{Script=Han}/u.test(input)){
+      return undefined;
+    }
     const py = toPinyin(normalized);
     id = await redis.hget<string>(k.pinyin, py);
     if (id === null) return undefined;
