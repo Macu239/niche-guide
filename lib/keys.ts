@@ -12,7 +12,8 @@ export function qkeys(date: string, q: number) {
     count: `${p}:counts`,
     total: `${p}:total`,
     pinyin: `${p}:pinyin`,
+    misses: `${p}:misses`,
   };
 }
 
-export { TTL, SLOTS, QUESTION_SECONDS};
+export { TTL, SLOTS, QUESTION_SECONDS };

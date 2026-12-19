@@ -4,6 +4,7 @@ import { todayTaipei } from "@/lib/date";
 import { qkeys, TTL, SLOTS } from "@/lib/keys";
 import { rarity, getTierFor } from "@/lib/score";
 import { guessLimit } from "@/lib/ratelimit";
+import { normalize } from "@/lib/normalize";
 
 export type GuessResponse =
   | { status: "wrong" }
@@ -16,7 +17,6 @@ export type GuessResponse =
       points: number;
     };
 export type Accepted = Extract<GuessResponse, { status: "accepted" }>;
-
 
 /**
  * Checks a player's guess on the server.
@@ -55,14 +55,20 @@ export async function POST(request: Request) {
 
   const date = todayTaipei(); // once per request, so lookup and counts use the same day
   const match = await checkGuess(body.guess, date, body.slot);
-
+  const k = qkeys(date, body.slot);
   let details: GuessResponse;
   if (!match) {
     details = { status: "wrong" };
+    const g = normalize(body.guess);
+    if (g.length > 0 && g.length <= 30) {
+      const tx = redis.multi();
+      tx.hincrby(k.misses, g, 1);
+      tx.expire(k.misses, TTL);
+      await tx.exec();
+    }
   } else {
     const canonical = match.canonical;
     if (match.via === "canonical") {
-      const k = qkeys(date, body.slot);
       const tx = redis.multi();
       tx.hincrby(k.count, match.id, 1);
       tx.incr(k.total);
