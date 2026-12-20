@@ -2,7 +2,9 @@ import { and, eq } from "drizzle-orm";
 import { db } from "./db";
 import { redis } from "./redis";
 import { questions, answers, aliases } from "./schema";
-import { qkeys, TTL, SLOTS } from "./keys";
+import { qkeys, dkeys, TTL, SLOTS } from "./keys";
+import { MAX_POINTS } from "./score";
+import { makeBots } from "./bots";
 
 /**
  * Removes every Redis key of one slot, so an empty slot can't keep stale data.
@@ -102,13 +104,41 @@ export async function seedSlot(date: string, slot: number): Promise<string> {
 }
 
 /**
- * Seeds every slot of one day into Redis.
+ * Seeds every slot of one day into Redis, then writes the day's baseline bots
+ * (makeBots, sized to the slots that actually got a question) to the bots sorted set.
+ * Safe to run again: the same date gives the same bots.
  * @param date - The Taipei date (YYYY-MM-DD).
- * @returns One report per slot.
+ * @returns One report per slot, then one line for the bots.
  */
 export async function seedDay(date: string): Promise<string[]> {
   const out: string[] = [];
   for (let slot = 1; slot <= SLOTS; slot++)
     out.push(await seedSlot(date, slot));
+
+  const textKeys: string[] = [];
+  for (let slot = 1; slot <= SLOTS; slot++) {
+    textKeys.push(qkeys(date, slot).text);
+  }
+  const seeded = await redis.exists(...textKeys); // how many slots got a question
+  const day = dkeys(date);
+  if (!seeded) {
+    await redis.del(day.bots);
+    out.push("bots: none");
+    return out;
+  }
+  // bots are sized to today's real max: 10 points x the slots that got a question
+  const smax = MAX_POINTS * seeded;
+  const scores = makeBots(date, smax);
+  // [6, 4, ...] -> [{ score: 6, member: "bot:1" }, ...]; split off the first pair,
+  // because Upstash's zadd type needs at least one pair as its own argument
+  const members = scores.map((s, i) => ({ score: s, member: `bot:${i + 1}` }));
+  const [first, ...rest] = members;
+  // replace the whole set in one round trip: del first, so a smaller smax leaves no old bots behind
+  const tx = redis.multi();
+  tx.del(day.bots);
+  tx.zadd(day.bots, first, ...rest);
+  tx.expire(day.bots, TTL);
+  await tx.exec();
+  out.push(`bots: ${scores.length} (smax ${smax})`);
   return out;
 }
