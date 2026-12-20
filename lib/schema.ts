@@ -19,6 +19,7 @@ export const verdict = pgEnum("verdict", [
   "approved",
   "rejected",
 ]);
+import { SLOTS } from "./keys";
 /*
  * SCHEMA DESIGN (agreed 2026-12-15) -- translate each block into Drizzle below.
  *
@@ -46,7 +47,7 @@ export const questions = pgTable(
   (t) => [
     unique().on(t.date, t.slot),
     check("date_slot_together", sql`(${t.date} IS NULL) = (${t.slot} IS NULL)`),
-    check("slot_range", sql`${t.slot} BETWEEN 1 AND 3`),
+    check("slot_range", sql`${t.slot} BETWEEN 1 AND ${sql.raw(String(SLOTS))}`),
   ],
 );
 /** answers

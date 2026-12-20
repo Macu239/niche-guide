@@ -2,7 +2,7 @@
  * 小眾生存指南: every style of the app lives in this file.
  * 1. Tokens (CSS variables)   2. Base   3. Shared pieces   4. Page shell
  * 5. Play (question)          6. Points screen            7. Trail strip
- * 8. Map                      9. Results
+ * 8. Map                      9. Results                  10. Admin
  *
  * Tailwind is imported only for its reset (preflight); no utility classes are used.
  * Plain CSS outside any @layer always wins over Tailwind's layers.
@@ -910,4 +910,204 @@ body {
   text-align: center;
   font-size: var(--text-meta);
   color: var(--color-ink-2);
+}
+
+/* ---------- 10. Admin ---------- */
+/* Review tool only: same tokens, denser rows. Days are <details> groups, answers a ruled table. */
+.admin-summary {
+  margin-top: 1rem;
+  font-size: var(--text-meta);
+  color: var(--color-ink-2);
+}
+
+.admin-day {
+  margin-top: 1.5rem;
+  border-top: 2px solid var(--color-ink);
+}
+
+.admin-day__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-height: var(--touch);
+  padding-block: 0.625rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.admin-day__head::-webkit-details-marker {
+  display: none;
+}
+
+/* Open/closed marker: a small square triangle drawn with borders, not a glyph */
+.admin-day__head::before {
+  content: "";
+  align-self: center;
+  width: 0;
+  height: 0;
+  border-block: 5px solid transparent;
+  border-left: 7px solid var(--color-ink);
+  transition: rotate 120ms var(--ease-out-soft);
+}
+
+.admin-day[open] > .admin-day__head::before {
+  rotate: 90deg;
+}
+
+.admin-day__date {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.admin-day__meta {
+  margin-left: auto;
+  font-size: var(--text-meta);
+  color: var(--color-ink-2);
+}
+
+.admin-q {
+  padding-block: 1rem 1.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.admin-q__head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  align-items: baseline;
+}
+
+.admin-q__slot {
+  font-size: var(--text-meta);
+  font-weight: 700;
+  color: var(--color-ink-2);
+}
+
+.admin-q__text {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.admin-q__meta {
+  grid-column: 2;
+  font-size: var(--text-meta);
+  color: var(--color-ink-2);
+}
+
+.admin-table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.admin-table th {
+  padding: 0.375rem 0.5rem;
+  border-bottom: 1px solid var(--color-ink);
+  text-align: left;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-ink-2);
+}
+
+.admin-table td {
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.admin-table tbody tr:hover {
+  background: var(--tint-0);
+}
+
+.admin-table .num {
+  width: 4.5rem;
+  text-align: right;
+}
+
+.admin-table__action {
+  width: 6.5rem;
+  text-align: right;
+}
+
+.admin-table th.admin-table__action {
+  text-align: right;
+}
+
+/* Shared control shape for the admin forms */
+.admin-btn,
+.admin-toggle,
+.admin-select {
+  min-height: var(--touch);
+  padding-inline: 0.75rem;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  font-size: var(--text-sm);
+}
+
+.admin-btn,
+.admin-toggle {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-btn:hover,
+.admin-toggle:hover {
+  background: var(--tint-1);
+}
+
+.admin-btn--quiet {
+  border-color: var(--color-line);
+  color: var(--color-ink-2);
+}
+
+/* Approved: filled in the accent, so the state reads at a glance and by its label */
+.admin-toggle[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+.admin-toggle[aria-pressed="true"]:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.admin-select {
+  min-width: 8rem;
+  cursor: pointer;
+}
+
+.admin-misses {
+  margin-top: 1.25rem;
+}
+
+.admin-misses__title {
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--color-ink);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-ink-2);
+}
+
+.admin-miss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.admin-miss__guess {
+  flex: 1 1 8rem;
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.admin-miss__alias {
+  display: flex;
+  gap: 0.5rem;
 }

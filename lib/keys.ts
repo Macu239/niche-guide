@@ -1,5 +1,5 @@
 const TTL = 60 * 60 * 24 * 3; //3 days
-const SLOTS = 3; //how many questions a day
+const SLOTS = 5; //how many questions a day
 const QUESTION_SECONDS = 45; // time limit per question
 
 export function qkeys(date: string, q: number) {

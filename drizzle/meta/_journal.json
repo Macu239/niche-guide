@@ -15,6 +15,13 @@
       "when": 1797452282366,
       "tag": "0001_ambiguous_elektra",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797762479438,
+      "tag": "0002_wide_longshot",
+      "breakpoints": true
     }
   ]
 }
