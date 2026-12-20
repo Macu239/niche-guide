@@ -1,26 +1,913 @@
+/*
+ * 小眾生存指南: every style of the app lives in this file.
+ * 1. Tokens (CSS variables)   2. Base   3. Shared pieces   4. Page shell
+ * 5. Play (question)          6. Points screen            7. Trail strip
+ * 8. Map                      9. Results
+ *
+ * Tailwind is imported only for its reset (preflight); no utility classes are used.
+ * Plain CSS outside any @layer always wins over Tailwind's layers.
+ * Fonts come from next/font in app/layout.tsx, which sets --font-noto-sans and --font-noto-serif on <html>.
+ */
 @import "tailwindcss";
 
+/* ---------- 1. Tokens ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Colour: neutral base, one accent, one alert. Ratios are against #ffffff. */
+  --color-paper: #ffffff;
+  --color-line: #e2e2df; /* hairline rules (non-text) */
+  --color-ink: #141414; /* 18.4:1 */
+  --color-ink-2: #5c5c5c; /* secondary text, 6.7:1 */
+  --color-accent: #355744; /* the player's own position only: earned tier, selected stop, walker. 8.1:1 */
+  --color-alert: #c4291c; /* errors and rate limit only, 5.7:1 */
+  --color-faint: #cfcfca; /* ground ahead: graphics only, never text */
+  --color-contour: #d0d0cb; /* extra contour lines, reached */
+  --color-contour-faint: #ececea; /* extra contour lines, not reached */
+  --color-ahead: #8a8a86; /* the dotted line on toward the core: graphics only */
+
+  /* The map's green wash, one step deeper per band reached (outer ring → core) */
+  --tint-0: #f3f6f3;
+  --tint-1: #e8efe9;
+  --tint-2: #dde8df;
+  --tint-3: #d1e0d5;
+  --tint-4: #c5d7ca;
+
+  /* Type */
+  --font-sans: var(--font-noto-sans), "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif), "Noto Serif TC", "Songti TC", serif;
+  --text-xs: 0.75rem; /* 12 small labels */
+  --text-meta: 0.8125rem; /* 13 meta */
+  --text-sm: 0.9375rem; /* 15 secondary body */
+  --text-base: 1rem; /* 16 body */
+  --text-lg: 1.125rem; /* 18 list answers, section titles */
+  --text-input: 1.25rem; /* 20 answer box: over the 16px iOS zoom threshold */
+  --text-question: 1.625rem; /* 26 serif */
+  --text-tier: 1.75rem; /* 28 tier and points on one line */
+  --text-answer: 2.5rem; /* 40 the accepted answer */
+  --text-score: 2.75rem; /* 44 the day's total on a phone */
+  --text-display: 4.5rem; /* 72 the day's total on desktop */
+
+  /* Layout */
+  --width-app: 28rem; /* the mobile column and the play screen */
+  --width-wide: 65rem; /* desktop results */
+  --gutter: 1.5rem; /* side padding */
+  --touch: 2.75rem; /* 44px minimum target */
+  --control: 3.25rem; /* 52px buttons and the answer box */
+
+  /* Shape: layout is square; interactive controls get a small radius. No shadows. */
+  --radius-control: 3px;
+
+  /* Motion: the points screen reveals tier, then points, then walks */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-tier-at: 120ms;
+  --t-tier: 160ms;
+  --t-points-at: 360ms;
+  --t-points: 200ms;
+  --t-walk-at: 520ms;
+  --t-stretch: 90ms; /* the walker, per environment crossed */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+/* Reduced motion: every delay and duration is 0, so every animation shows its end state at once. */
+@media (prefers-reduced-motion: reduce) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --t-tier-at: 0ms;
+    --t-tier: 0ms;
+    --t-points-at: 0ms;
+    --t-points: 0ms;
+    --t-walk-at: 0ms;
+    --t-stretch: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
+/* ---------- 2. Base ---------- */
+html {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* ---------- 3. Shared pieces ---------- */
+.muted {
+  color: var(--color-ink-2);
+}
+
+.accent {
+  color: var(--color-accent);
+}
+
+/* Hidden on screen, still read by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.btn {
+  min-height: var(--control);
+  border-radius: var(--radius-control);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.btn:disabled {
+  background: var(--color-line);
+  color: var(--color-ink-2);
+}
+
+.link-btn {
+  min-height: var(--touch);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.icon-btn {
+  width: var(--touch);
+  height: var(--touch);
+  font-size: var(--text-lg);
+}
+
+.credit {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-ink-2);
+}
+
+.results__next + .credit {
+  margin-top: 0.25rem;
+}
+
+/* ---------- 4. Page shell ---------- */
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--width-app);
+  margin-inline: auto;
+  padding: 1.25rem var(--gutter) 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .page--wide {
+    max-width: var(--width-wide);
+  }
+}
+
+.site-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.site-header__name {
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.site-header__meta {
+  font-size: var(--text-meta);
+  color: var(--color-ink-2);
+}
+
+.loading {
+  width: 100%;
+  max-width: var(--width-app);
+  margin-inline: auto;
+  padding: 6rem var(--gutter) 0;
+  color: var(--color-ink-2);
+}
+
+.empty__title {
+  margin-top: 3.5rem;
+  font-size: var(--text-question);
+  font-weight: 700;
+}
+
+.empty__text {
+  margin-top: 0.75rem;
+  font-size: var(--text-sm);
+  line-height: 1.625;
+  color: var(--color-ink-2);
+}
+
+/* ---------- 5. Play (question) ---------- */
+.route {
+  margin-top: 0.875rem;
+}
+
+.route__head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.125rem;
+  font-size: var(--text-xs);
+  color: var(--color-ink-2);
+}
+
+.guess {
+  display: flex;
+  flex-direction: column;
+}
+
+.timer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 1rem;
+  font-size: var(--text-meta);
+}
+
+.timer-bar {
+  height: 3px;
+  margin-top: 0.375rem;
+  background: var(--color-line);
+}
+
+.timer-bar__fill {
+  height: 3px;
+  background: var(--color-ink);
+}
+
+.question {
+  margin-top: 2.25rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-question);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.question-hint {
+  margin-top: 0.625rem;
+  font-size: var(--text-sm);
+  line-height: 1.625;
+  color: var(--color-ink-2);
+}
+
+.answer-label {
+  margin-top: 2.25rem;
+  font-size: var(--text-meta);
+  font-weight: 700;
+}
+
+.answer-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.answer-box {
+  flex: 1;
+  min-width: 0;
+  height: var(--control);
+  padding-inline: 0.75rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  font-size: var(--text-input);
+}
+
+.answer-box:focus-visible {
+  outline-offset: 2px;
+}
+
+.answer-box[aria-invalid="true"] {
+  border-color: var(--color-alert);
+}
+
+.btn--send {
+  flex: none;
+  width: 84px;
+}
+
+.message {
+  min-height: var(--touch);
+  margin-top: 0.75rem;
+  font-size: var(--text-sm);
+  line-height: 1.625;
+}
+
+.message__sub {
+  font-size: var(--text-meta);
+  color: var(--color-ink-2);
+}
+
+.message--alert {
+  color: var(--color-alert);
+}
+
+/* ---------- 6. Points screen ---------- */
+.reveal {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.reveal__question {
+  margin-top: 1.75rem;
+  font-family: var(--font-serif);
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+
+.reveal__answer {
+  margin-top: 0.25rem;
+  font-size: var(--text-answer);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.reveal__note {
+  margin-top: 0.375rem;
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+.reveal__score {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.reveal__tier,
+.reveal__points {
+  font-size: var(--text-tier);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-accent);
+}
+
+.reveal__env {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.reveal__nothing {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-ink-2);
+}
+
+.reveal__zero {
+  font-size: var(--text-tier);
+  font-weight: 700;
+}
+
+.reveal__share {
+  margin-top: 0.375rem;
+  font-size: var(--text-meta);
+  color: var(--color-ink-2);
+}
+
+.reveal__strip {
+  margin-top: 1.5rem;
+}
+
+.reveal__total {
+  margin-bottom: 0.75rem;
+  font-size: var(--text-meta);
+  color: var(--color-ink-2);
+}
+
+/* The reveal: tier fades in, then points rise, then the strip walk (section 7) */
+.reveal__tier {
+  animation: fade-in var(--t-tier) var(--ease-out-soft) var(--t-tier-at) both;
+}
+
+.reveal__points {
+  animation: rise var(--t-points) var(--ease-out-soft) var(--t-points-at) both;
+}
+
+.reveal__share {
+  animation: fade-in var(--t-points) var(--ease-out-soft) var(--t-points-at) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- 7. Trail strip ---------- */
+.strip {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 312 / 28;
+}
+
+.strip__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Earlier answers: numbered black squares */
+.strip__mark {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  translate: -50% -50%;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* This answer: the green walker */
+.strip__mark--walker {
+  width: 16px;
+  height: 16px;
+  background: var(--color-accent);
+}
+
+/* It walks from the trailhead; --stretches (set inline) is how many stretches it crosses */
+.strip__mark--walker.is-walking {
+  animation: walk calc(var(--stretches) * var(--t-stretch)) linear var(--t-walk-at) both;
+}
+
+@keyframes walk {
+  from {
+    left: 2%;
+  }
+}
+
+/* Each stretch this answer reaches for the first time turns to ink as the walker crosses it;
+   --i (set inline) is the stretch's index */
+.strip__stretch.is-new .line-ink {
+  animation: ink-stroke var(--t-stretch) linear calc(var(--t-walk-at) + var(--i) * var(--t-stretch)) both;
+}
+
+.strip__stretch.is-new .dot-ink {
+  animation: ink-fill var(--t-stretch) linear calc(var(--t-walk-at) + var(--i) * var(--t-stretch)) both;
+}
+
+@keyframes ink-stroke {
+  from {
+    stroke: var(--color-faint);
+  }
+}
+
+@keyframes ink-fill {
+  from {
+    fill: var(--color-faint);
+  }
+}
+
+.strip__names {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 0.125rem;
+  font-size: 11px;
+  color: var(--color-ink-2);
+}
+
+.strip__name.is-reached {
+  color: var(--color-ink);
+}
+
+.strip__name.is-here {
+  font-weight: 700;
+}
+
+/* ---------- 8. Map (and the line styles the strip shares) ---------- */
+.map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 312 / 336;
+  margin-top: 0.5rem;
+}
+
+.map__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Line style per environment: 柏油路 double line, 步道 dashes, 森林 ticks, 山區 zigzag
+   (未開發 is dots, drawn as circles). Plus the plain rings and the extra contours. */
+.sig-road,
+.sig-trail,
+.sig-forest,
+.sig-mountain,
+.sig-ring,
+.sig-contour {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sig-road {
+  stroke-width: 1.4;
+}
+
+.sig-trail {
+  stroke-width: 1.6;
+  stroke-dasharray: 6 4;
+}
+
+.sig-forest {
+  stroke-width: 1.4;
+}
+
+.sig-mountain {
+  stroke-width: 1.3;
+}
+
+.sig-ring {
+  stroke-width: 1;
+}
+
+.sig-contour {
+  stroke-width: 0.8;
+}
+
+/* Tones: what lib/trail.ts calls ink, muted, faint, line, contour */
+.line-ink {
+  stroke: var(--color-ink);
+}
+
+.line-muted {
+  stroke: var(--color-ink-2);
+}
+
+.line-faint {
+  stroke: var(--color-faint);
+}
+
+.line-line {
+  stroke: var(--color-line);
+}
+
+.line-contour {
+  stroke: var(--color-contour);
+}
+
+.line-contour-faint {
+  stroke: var(--color-contour-faint);
+}
+
+.dot-ink {
+  fill: var(--color-ink);
+}
+
+.dot-faint {
+  fill: var(--color-faint);
+}
+
+/* The green wash of each band reached (also behind that band's label) */
+.band {
+  fill-rule: evenodd;
+}
+
+.band-0 {
+  fill: var(--tint-0);
+}
+
+.band-1 {
+  fill: var(--tint-1);
+}
+
+.band-2 {
+  fill: var(--tint-2);
+}
+
+.band-3 {
+  fill: var(--tint-3);
+}
+
+.band-4 {
+  fill: var(--tint-4);
+}
+
+.map__route,
+.map__arrow {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map__route {
+  stroke-width: 2.5;
+}
+
+.map__arrow {
+  stroke-width: 2;
+}
+
+.map__ahead {
+  fill: none;
+  stroke: var(--color-ahead);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
+}
+
+.map__label-bg {
+  fill: var(--color-paper);
+}
+
+/* Band labels are text, so even unreached ones keep 4.5:1 contrast */
+.map__label {
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--color-ink-2);
+}
+
+.map__label.is-reached {
+  fill: var(--color-ink);
+}
+
+.map__label-tier {
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.map__start {
+  fill: var(--color-paper);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+.map__start-label {
+  font-size: 11px;
+  text-anchor: end;
+  fill: var(--color-ink);
+}
+
+.map__furthest {
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--color-accent);
+  stroke: var(--color-paper);
+  stroke-width: 3;
+  paint-order: stroke;
+}
+
+/* A stop: a 44px button (left and top set inline) around an 18px numbered square */
+.map__stop {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch);
+  height: var(--touch);
+  translate: -50% -50%;
+}
+
+.map__stop:disabled {
+  cursor: default;
+}
+
+.map__stop-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.map__stop[aria-pressed="true"] .map__stop-mark {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Time ran out: a dashed square waiting beside the trailhead */
+.map__stop.is-timeout .map__stop-mark {
+  border: 1.5px dashed var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* ---------- 9. Results ---------- */
+.results {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.results__map {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.25rem;
+}
+
+.results__side {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Desktop: map on the left, the selected stop and the list on the right */
+@media (min-width: 64rem) {
+  .results__grid {
+    display: grid;
+    grid-template-columns: 560px minmax(0, 1fr);
+    gap: 4rem;
+    margin-top: 1.5rem;
+  }
+}
+
+.score {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.score__total {
+  white-space: nowrap;
+}
+
+.score__number {
+  font-size: var(--text-score);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.score__far {
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 64rem) {
+  .score__number {
+    font-size: var(--text-display);
+  }
+}
+
+.rank {
+  margin-top: 0.375rem;
+  font-size: var(--text-meta);
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+
+.rank strong {
+  color: var(--color-ink);
+}
+
+/* The selected stop, under the map */
+.stop {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.5rem;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--color-line);
+}
+
+@media (min-width: 64rem) {
+  .stop {
+    margin-top: 1.25rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+.stop__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-meta);
+}
+
+.stop__question {
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+
+.stop__row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.125rem;
+}
+
+.stop__answer,
+.stop__points {
+  font-size: var(--text-tier);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.stop__tier {
+  margin-top: 0.375rem;
+  font-size: var(--text-sm);
+}
+
+/* 今日發現: a ruled list */
+.found {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.75rem;
+}
+
+.found__title {
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--color-line);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.found__item {
+  display: flex;
+  flex-direction: column;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.found__answer {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.found__meta {
+  font-size: var(--text-meta);
+  color: var(--color-ink-2);
+}
+
+.found__question {
+  font-family: var(--font-serif);
+  font-size: var(--text-meta);
+  color: var(--color-ink-2);
+}
+
+.found__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 0.25rem;
+}
+
+.copied {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.results__next {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: var(--text-meta);
+  color: var(--color-ink-2);
 }

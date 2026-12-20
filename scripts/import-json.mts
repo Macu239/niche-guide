@@ -5,17 +5,23 @@ import { readdirSync, readFileSync } from "node:fs";
 import { eq } from "drizzle-orm";
 import { toPinyin } from "@/lib/pinyin";
 
+/** The JSON answer bank pipeline/build_question.py writes. */
+type QuestionFile = {
+  question: string;
+  answers: { canonical: string; prior: number; aliases: string[] }[];
+};
+
 const dir = "data/questions";
 const files = readdirSync(dir)
   .filter((f) => f.endsWith(".json"))
   .sort();
 
 for (const file of files) {
-  const question_JSON = JSON.parse(readFileSync(`${dir}/${file}`, "utf8")); //question json obj
+  const question_JSON = JSON.parse(readFileSync(`${dir}/${file}`, "utf8")) as QuestionFile;
 
   const EPS = 1e-9;
   const sum = question_JSON.answers.reduce(
-    (s: number, a: any) => s + a.prior,
+    (s, a) => s + a.prior,
     0,
   );
   if (sum > 1 + EPS) {
