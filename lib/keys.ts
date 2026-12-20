@@ -16,4 +16,18 @@ export function qkeys(date: string, q: number) {
   };
 }
 
+/**
+ * Redis keys that belong to a whole day, not to one question slot.
+ * @example dkeys("2026-12-20").player("3f2b8c1e-...") // "day:2026-12-20:player:3f2b8c1e-..."
+ * @param date - The Taipei date (YYYY-MM-DD).
+ * @returns Key builders for the day.
+ */
+export function dkeys(date: string) {
+  const p = "day:" + date;
+  return {
+    // hash: slot -> points of that player's first accepted answer
+    player: (pid: string) => `${p}:player:${pid}`,
+  };
+}
+
 export { TTL, SLOTS, QUESTION_SECONDS };
