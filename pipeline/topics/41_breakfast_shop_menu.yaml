@@ -1,0 +1,100 @@
+question: 寫出一個早餐店菜單上的東西
+# Hand-written (no single source list). As of 2026-12.
+# Inclusion rule: an item on the menu of a typical Taiwanese 中西式早餐店 (美而美, 麥味登, 拉亞, 晨間廚房 style).
+#   Built from the usual menu sections: 蛋餅, 吐司/三明治, 厚片, 漢堡, 鐵板麵, 點心/炸物, 飲料.
+# Not counted: 豆漿店 items (燒餅, 油條, 飯糰, 鹹豆漿) and Western brunch dishes (班尼迪克蛋, 早午餐盤).
+#   豆漿 and 米漿 count: 早餐店 sell them as drinks.
+# Each filling is its own answer (蛋餅 / 起司蛋餅 / 火腿蛋餅 are separate). 土司 and 起士 spellings are aliases.
+# Unsure: 鍋燒意麵 (only some chains, e.g. 麥味登), 阿華田, 豆漿紅茶, 照燒雞腿堡.
+sources:
+- type: manual
+  names:
+  - 蛋餅
+  - 奶茶
+  - 起司蛋餅
+  - 火腿蛋吐司
+  - 蘿蔔糕
+  - 鐵板麵
+  - 豬肉蛋堡
+  - 紅茶
+  - 薯餅
+  - 總匯三明治
+  - 鮪魚蛋餅
+  - 培根蛋餅
+  - 玉米蛋餅
+  - 熱狗
+  - 豆漿
+  - 漢堡
+  - 肉鬆蛋餅
+  - 卡啦雞腿堡
+  - 三明治
+  - 吐司
+  - 培根蛋吐司
+  - 煎餃
+  - 花生厚片
+  - 黑胡椒鐵板麵
+  - 火腿蛋餅
+  - 薯餅蛋餅
+  - 蔥抓餅
+  - 鮮奶茶
+  - 米漿
+  - 雞塊
+  - 薯條
+  - 巧克力厚片
+  - 奶酥厚片
+  - 鮪魚吐司
+  - 荷包蛋
+  - 牛肉蛋堡
+  - 咖啡
+  - 綠茶
+  - 奶綠
+  - 紅茶拿鐵
+  - 蘑菇鐵板麵
+  - 鬆餅
+  - 小肉豆
+  - 起司蛋吐司
+  - 肉鬆吐司
+  - 豬排堡
+  - 鱈魚堡
+  - 玉米濃湯
+  - 法式吐司
+  - 小籠包
+  - 熱狗蛋餅
+  - 蔬菜蛋餅
+  - 九層塔蛋餅
+  - 拿鐵
+  - 鮮奶
+  - 香蒜厚片
+  - 花生吐司
+  - 巧克力吐司
+  - 奶酥吐司
+  - 草莓吐司
+  - 豬排吐司
+  - 薯餅吐司
+  - 玉米蛋吐司
+  - 燒肉蛋餅
+  - 泡菜蛋餅
+  - 火腿蛋堡
+  - 培根蛋堡
+  - 雞米花
+  - 洋蔥圈
+  - 炒麵
+  - 蔥油餅
+  - 鍋貼
+  - 美式咖啡
+  - 柳橙汁
+  - 可可
+  - 冬瓜茶
+  - 檸檬紅茶
+  - 豆漿紅茶
+  - 奶油厚片
+  - 奶油吐司
+  - 香蒜吐司
+  - 燒肉吐司
+  - 雞排堡
+  - 照燒雞腿堡
+  - 豬排蛋餅
+  - 雞肉蛋餅
+  - 鍋燒意麵
+  - 阿華田
+expected_count: 88

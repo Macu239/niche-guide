@@ -1,0 +1,131 @@
+question: 寫出一位現任立委
+# scope: sitting members of the 11th 立法院 as of 2026-12-25, from the official
+# roster: https://data.ly.gov.tw/odw/ID16Action.action?term=11&fileType=json
+# (rows with leaveFlag 否), fetched 2026-12-18. District and at-large members both count.
+# Four district members resign on 2026-12-25 (何欣純, 陳亭妃, 蔡易餘, 賴瑞隆) and are
+# left out, because the question will be played after that date. Their seats stay
+# vacant until by-elections. Recheck the roster before scheduling: by-election
+# winners and at-large replacements must be added, and anyone who leaves removed.
+# Former members (resigned or replaced) are not accepted.
+# Names that include an indigenous name keep the official form; the Chinese part is an alias.
+# Rare character variants in the official names get the common character as an alias.
+sources:
+  - type: manual
+    names:
+      - 丁學忠
+      - 翁曉玲
+      - 陳昭姿
+      - 牛煦庭
+      - 王世堅
+      - 王育敏
+      - 王定宇
+      - 王美惠
+      - 王鴻薇
+      - 伍麗華Saidhai‧Tahovecahe
+      - 江啟臣
+      - 吳沛憶
+      - 吳宗憲
+      - 吳秉叡
+      - 吳思瑤
+      - 吳琪銘
+      - 李昆澤
+      - 李彥秀
+      - 李柏毅
+      - 沈伯洋
+      - 沈發惠
+      - 林月琴
+      - 林沛祥
+      - 林宜瑾
+      - 林岱樺
+      - 林俊憲
+      - 林思銘
+      - 林倩綺
+      - 林淑芬
+      - 林楚茵
+      - 林德福
+      - 邱志偉
+      - 邱若華
+      - 邱鎮軍
+      - 邱議瑩
+      - 柯志恩
+      - 柯建銘
+      - 洪孟楷
+      - 范雲
+      - 徐巧芯
+      - 徐欣瑩
+      - 徐富癸
+      - 涂權吉
+      - 馬文君
+      - 高金素梅
+      - 張宏陸
+      - 張智倫
+      - 張雅琳
+      - 張嘉郡
+      - 莊瑞雄
+      - 許宇甄
+      - 許智傑
+      - 郭昱晴
+      - 郭國文
+      - 陳永康
+      - 陳玉珍
+      - 陳秀寳
+      - 陳俊宇
+      - 陳冠廷
+      - 陳素月
+      - 陳培瑜
+      - 陳雪生
+      - 陳菁徽
+      - 陳超明
+      - 陳瑩
+      - 傅崐萁
+      - 游顥
+      - 黃仁
+      - 黃秀芳
+      - 黃建賓
+      - 黃健豪
+      - 黃捷
+      - 楊曜
+      - 楊瓊瓔
+      - 萬美玲
+      - 葉元之
+      - 葛如鈞
+      - 廖先翔
+      - 廖偉翔
+      - 劉建國
+      - 蔡其昌
+      - 鄭天財Sra Kacaw
+      - 鄭正鈐
+      - 魯明哲
+      - 盧縣一
+      - 賴士葆
+      - 賴惠員
+      - 謝衣鳯
+      - 謝龍介
+      - 鍾佳濱
+      - 韓國瑜
+      - 顏寬恒
+      - 羅廷瑋
+      - 羅明才
+      - 羅美玲
+      - 羅智強
+      - 蘇巧慧
+      - 蘇清泉
+      - 呂玉玲
+      - 李坤城
+      - 王正旭
+      - 王義川
+      - 劉書彬
+      - 洪毓祥
+      - 蔡春綢
+      - 王安祥
+      - 邱慧洳
+      - 陳清龍
+      - 許忠信
+aliases:
+  伍麗華Saidhai‧Tahovecahe: [伍麗華]
+  鄭天財Sra Kacaw: [鄭天財]
+  謝衣鳯: [謝衣鳳]
+  陳秀寳: [陳秀寶]
+  傅崐萁: [傅崑萁]
+  顏寬恒: [顏寬恆]
+expected_count: 109

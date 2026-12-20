@@ -1,0 +1,58 @@
+question: 寫出一個中文國名裡有「亞」的國家
+# scope: UN member states (193) whose Taiwan-official Chinese name contains 亞, as of 2026-12.
+# Taiwan-official names: the country list of 外交部領事事務局 (BOCA),
+# https://www.boca.gov.tw/sp-foof-countrylp-01-1.html, checked against
+# https://zh.wikipedia.org/zh-tw/聯合國會員國列表 (193 members).
+# The two sources agree except for three countries:
+#   印度尼西亞: BOCA uses 印尼, but 印度尼西亞 is its full Chinese name (used on zh-tw Wikipedia),
+#     so it counts (user decision 2026-12-18). The short form 印尼 has no 亞 and is not accepted.
+#   澳大利亞: official name 澳大利亞, so it counts (players also say 澳洲).
+#   波士尼亞與赫塞哥維納: the full official name counts (the short form 波赫 does not have 亞).
+# Canonical names use the short form (密克羅尼西亞 not 密克羅尼西亞聯邦, 蓋亞那 not 蓋亞那共和國).
+# Territories with 亞 (美屬薩摩亞, 法屬圭亞那, 法屬玻里尼西亞, 新喀里多尼亞) are not UN members.
+# Every alias must itself contain 亞: a name without 亞 (澳洲, 波赫, 阿塞拜疆) is not accepted,
+# because the player has to name the country by a 亞 name.
+sources:
+  - type: manual
+    names:
+      - 印度尼西亞
+      - 阿爾巴尼亞
+      - 阿爾及利亞
+      - 亞美尼亞
+      - 亞塞拜然
+      - 澳大利亞
+      - 玻利維亞
+      - 波士尼亞與赫塞哥維納
+      - 保加利亞
+      - 哥倫比亞
+      - 克羅埃西亞
+      - 赤道幾內亞
+      - 厄利垂亞
+      - 愛沙尼亞
+      - 衣索比亞
+      - 甘比亞
+      - 喬治亞
+      - 幾內亞
+      - 幾內亞比索
+      - 蓋亞那
+      - 肯亞
+      - 拉脫維亞
+      - 賴比瑞亞
+      - 利比亞
+      - 馬來西亞
+      - 茅利塔尼亞
+      - 密克羅尼西亞
+      - 納米比亞
+      - 奈及利亞
+      - 巴布亞紐幾內亞
+      - 羅馬尼亞
+      - 聖露西亞
+      - 薩摩亞
+      - 塞爾維亞
+      - 斯洛維尼亞
+      - 索馬利亞
+      - 敘利亞
+      - 突尼西亞
+      - 坦尚尼亞
+      - 尚比亞
+expected_count: 40

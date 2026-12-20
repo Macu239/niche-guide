@@ -1,0 +1,80 @@
+question: 寫出一個 KTV 包廂裡會看到的東西
+# Hand-written (no single source list). As of 2026-12.
+# Inclusion rule: a thing you see inside a Taiwanese KTV room (錢櫃 / 好樂迪 style): equipment, furniture,
+#   party items, and food or drinks that are served to the room from the KTV menu.
+# Food counts only if it is on the usual KTV room menu (鹽酥雞, 薯條, 水餃, 炒飯 ...).
+# Not counted: 菸灰缸 (smoking is banned indoors), things guests bring themselves.
+# Unsure: 威士忌, 監視器, 地毯, 筷子, 盤子, 牙籤.
+sources:
+- type: manual
+  names:
+  - 麥克風
+  - 點歌機
+  - 沙發
+  - 鈴鼓
+  - 電視
+  - 服務鈴
+  - 喇叭
+  - 遙控器
+  - 桌子
+  - 菜單
+  - 沙鈴
+  - 啤酒
+  - 杯子
+  - 骰子
+  - 面紙
+  - 冰塊
+  - 冰桶
+  - 水果盤
+  - 薯條
+  - 爆米花
+  - 鹽酥雞
+  - 滷味
+  - 雞翅
+  - 鏡球
+  - 霓虹燈
+  - 雷射燈
+  - 垃圾桶
+  - 歌本
+  - 抱枕
+  - 撲克牌
+  - 可樂
+  - 廁所
+  - 冷氣
+  - 舞台
+  - 響板
+  - 麥克風套
+  - 開瓶器
+  - 吸管
+  - 濕紙巾
+  - 炒飯
+  - 水餃
+  - 炒麵
+  - 雞塊
+  - 鍋貼
+  - 小籠包
+  - 洋蔥圈
+  - 披薩
+  - 炸物拼盤
+  - 蘿蔔糕
+  - 甜不辣
+  - 汽水
+  - 果汁
+  - 柳橙汁
+  - 紅茶
+  - 綠茶
+  - 咖啡
+  - 礦泉水
+  - 威士忌
+  - 電話
+  - 鏡子
+  - 掛勾
+  - 插座
+  - 充電線
+  - 酒精
+  - 地毯
+  - 盤子
+  - 筷子
+  - 牙籤
+  - 監視器
+expected_count: 69

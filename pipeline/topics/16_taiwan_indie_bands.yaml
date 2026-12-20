@@ -2,9 +2,12 @@ question: 寫出一個台灣獨立樂團
 # scope rule: a band counts as "indie" if it was nominated for the
 # 金音創作獎 最佳樂團獎 (editions 1-16), or appears in a public
 # Spotify-listener ranking of active Taiwanese indie bands
-# (Threads post, 2026-10-18, top 19 visible).
-# English-only names are dropped (the game is Chinese-only);
+# (Threads post, 2026-10-18, ranks 2-63).
+# English names are kept as-is (exact match only, no pinyin);
 # mixed names keep only the Chinese part (落差草原WWWW -> 落差草原).
+# NOTE: data/questions/16_taiwan_indie_bands.json was finished by hand
+# (2026-12-19): bands added/removed and priors set from Spotify monthly
+# listeners. Rebuilding from this YAML would undo that.
 sources:
   - type: wiki_award
     page: "第{n}屆金音創作獎"
@@ -12,6 +15,8 @@ sources:
     heading: 最佳樂團獎
   - type: manual
     # from the Spotify ranking, never nominated for 最佳樂團獎
-    # (TRASH and deca joins left out: English-only)
+    # English bands added in the JSON (2026-12-19): deca joins, VH, Hello Nico,
+    # DSPS, Tizzy Bac, JADE, hue, Blueburn, Control T.
+    # (TRASH stays out by decision; 粗大Band is kept as a mixed name.)
     names: [理想混蛋, 冰球樂團, 芒果醬, 脆樂團, 怕胖團, 小男孩樂團, 溫蒂漫步, 老王樂隊, 公館青少年, 麋先生]
 expected_count: 60

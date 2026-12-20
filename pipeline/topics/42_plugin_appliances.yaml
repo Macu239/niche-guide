@@ -1,0 +1,79 @@
+question: 寫出一種要插電才能用的家電
+# Hand-written (no single source list). As of 2026-12.
+# Inclusion rule: a household appliance (the categories of an appliance store such as 燦坤 or 全國電子)
+#   whose normal home version runs on mains power while in use.
+# Not counted: battery or rechargeable devices (掃地機器人, 無線吸塵器, 電動牙刷, 電動刮鬍刀, 電蚊拍),
+#   phones and 3C (手機, 電腦, 平板, 印表機, 遊戲機), and fixed building parts (電燈 as a ceiling fixture).
+# 吸塵器 counts: the corded vacuum is the normal home version.
+# Unsure: 投影機, 碎紙機 (closer to office equipment), 淨水器 (only RO models need power), 縫紉機.
+sources:
+- type: manual
+  names:
+  - 冰箱
+  - 冷氣
+  - 電視
+  - 洗衣機
+  - 電鍋
+  - 微波爐
+  - 吹風機
+  - 電風扇
+  - 烤箱
+  - 吸塵器
+  - 除濕機
+  - 氣炸鍋
+  - 電磁爐
+  - 熱水瓶
+  - 飲水機
+  - 烘衣機
+  - 電暖器
+  - 果汁機
+  - 空氣清淨機
+  - 快煮壺
+  - 電子鍋
+  - 咖啡機
+  - 烘碗機
+  - 洗碗機
+  - 抽油煙機
+  - 電熨斗
+  - 烤麵包機
+  - 電熱水器
+  - 檯燈
+  - 麵包機
+  - 豆漿機
+  - 循環扇
+  - 加濕器
+  - 免治馬桶
+  - 電棒捲
+  - 離子夾
+  - 電火鍋
+  - 電烤盤
+  - 鬆餅機
+  - 捕蚊燈
+  - 電蚊香
+  - 按摩椅
+  - 電熱毯
+  - 萬用鍋
+  - 電子壓力鍋
+  - 調理機
+  - 吊扇
+  - 跑步機
+  - 音響
+  - 冷凍櫃
+  - 掛燙機
+  - 水冷扇
+  - 慢燉鍋
+  - 製冰機
+  - 除蟎機
+  - 立燈
+  - 泡腳機
+  - 烘被機
+  - 磨豆機
+  - 慢磨機
+  - 電動打蛋器
+  - 縫紉機
+  - 酒櫃
+  - 投影機
+  - 淨水器
+  - 爆米花機
+  - 碎紙機
+expected_count: 67

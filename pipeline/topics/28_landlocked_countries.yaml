@@ -1,0 +1,58 @@
+question: 寫出一個不靠海的國家
+# scope: landlocked sovereign states as of 2026-12, from the table 「國際公認的內陸國家」 on
+# https://zh.wikipedia.org/zh-tw/內陸國家 (44 rows).
+# Rule: the 43 landlocked UN member states plus 梵蒂岡, the one landlocked UN observer state
+# (the same 193 + observers rule as 20_world_capitals). 巴勒斯坦 is an observer but has a coast.
+# Partially recognized states are excluded: 科索沃, 南奧塞提亞, 聶斯特河沿岸.
+# 哈薩克, 土庫曼, 亞塞拜然 border only the Caspian Sea, a lake, so they count as landlocked.
+# Names are Taiwan usage (寮國, 史瓦帝尼, 衣索比亞); mainland and old names are aliases.
+sources:
+  - type: manual
+    names:
+      - 阿富汗
+      - 安道爾
+      - 亞美尼亞
+      - 奧地利
+      - 亞塞拜然
+      - 白俄羅斯
+      - 不丹
+      - 玻利維亞
+      - 波札那
+      - 布吉納法索
+      - 蒲隆地
+      - 中非
+      - 查德
+      - 捷克
+      - 史瓦帝尼
+      - 衣索比亞
+      - 匈牙利
+      - 哈薩克
+      - 吉爾吉斯
+      - 寮國
+      - 賴索托
+      - 列支敦斯登
+      - 盧森堡
+      - 馬拉威
+      - 馬利
+      - 摩爾多瓦
+      - 蒙古國
+      - 尼泊爾
+      - 尼日
+      - 北馬其頓
+      - 巴拉圭
+      - 盧安達
+      - 聖馬利諾
+      - 塞爾維亞
+      - 斯洛伐克
+      - 南蘇丹
+      - 瑞士
+      - 塔吉克
+      - 土庫曼
+      - 烏干達
+      - 烏茲別克
+      - 梵蒂岡
+      - 尚比亞
+      - 辛巴威
+expected_count: 44
+aliases:
+  白俄羅斯: [白俄]

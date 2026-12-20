@@ -1,0 +1,53 @@
+question: 寫出一個要投幣才能用的東西
+# Hand-written (no single source list). As of 2026-12.
+# Inclusion rule: a machine or service in Taiwan that takes coins as a normal way to pay,
+#   even if cards also work (公車 takes coins and 悠遊卡). Things that only take cards do not count.
+# 投幣式卡拉OK keeps its official mixed name; 卡拉OK機 and 投幣KTV are accepted.
+# Unsure: 體重計 (old night-market coin scales), 點唱機, 投幣吹風機, 投幣吸塵器 (car-wash vacuums),
+#   保險套販賣機 (a real coin machine in Taiwan, but check if it fits the game's tone).
+sources:
+- type: manual
+  names:
+  - 夾娃娃機
+  - 自動販賣機
+  - 投幣式洗衣機
+  - 公共電話
+  - 扭蛋機
+  - 停車繳費機
+  - 投幣式烘衣機
+  - 公車
+  - 售票機
+  - 置物櫃
+  - 按摩椅
+  - 投籃機
+  - 加水站
+  - 大型電玩
+  - 搖搖車
+  - 推幣機
+  - 自助洗車
+  - 投幣式卡拉OK
+  - 大頭貼機
+  - 打地鼠
+  - 彈珠台
+  - 投幣望遠鏡
+  - 拳擊機
+  - 跳舞機
+  - 動物電動車
+  - 影印機
+  - 投幣式淋浴
+  - 衛生紙販賣機
+  - 證件快照機
+  - 投幣咖啡機
+  - 投幣吹風機
+  - 投幣吸塵器
+  - 衛生棉販賣機
+  - 保險套販賣機
+  - 口罩販賣機
+  - 體重計
+  - 點唱機
+aliases:
+  投幣式卡拉OK:
+  - 卡拉OK機
+  - 投幣KTV
+  - 卡拉OK
+expected_count: 37

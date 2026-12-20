@@ -1,0 +1,81 @@
+question: 寫出一件可以在便利商店做的事
+# Hand-written (no single source list). As of 2026-12.
+# Inclusion rule: a service or action a customer can do at a Taiwanese convenience store
+#   (7-ELEVEN, 全家, 萊爾富, OK) at the counter, at the kiosk (ibon, FamiPort, Life-ET, OK.go),
+#   at the in-store ATM, or in the seating area. It must be offered by at least one chain in normal stores.
+# Buying a product type does NOT count (買飲料, 買便當, 買咖啡); buying a ticket or prepaid
+#   service does (買高鐵票, 買演唱會門票, 買遊戲點數), because the store acts as a counter.
+# Bill payments are separate answers by bill type (繳水費, 繳電費 ...), plus the general 繳費.
+# Everyday uses that need no purchase count too: 上廁所, 吹冷氣, 躲雨, 問路 (unsure: 躲雨, 問路).
+# Unsure: 洗衣服 (only some 全家 stores), 叫計程車 (ibon/kiosk feature), 存錢 (deposit ATMs are in some stores only).
+# Not counted: 買彩券 (lottery is not sold in convenience stores), 寄信 (no postal service), 買郵票 (product).
+sources:
+- type: manual
+  names:
+  - 繳費
+  - 取貨
+  - 寄包裹
+  - 影印
+  - 領錢
+  - 列印
+  - 買高鐵票
+  - 加值
+  - 微波
+  - 上廁所
+  - 繳停車費
+  - 繳罰單
+  - 店到店
+  - 買台鐵票
+  - 繳電費
+  - 繳水費
+  - 繳電話費
+  - 取票
+  - 買演唱會門票
+  - 吹冷氣
+  - 繳信用卡費
+  - 寄杯
+  - 集點
+  - 傳真
+  - 掃描
+  - 內用
+  - 退貨
+  - 宅配
+  - 預購
+  - 繳瓦斯費
+  - 印照片
+  - 繳稅
+  - 繳學費
+  - 繳健保費
+  - 借行動電源
+  - 買遊戲點數
+  - 領發票獎金
+  - 捐發票
+  - 買電影票
+  - 買客運票
+  - 上網
+  - 轉帳
+  - 繳燃料費
+  - 繳保險費
+  - 繳貸款
+  - 存錢
+  - 買車票
+  - 繳勞保費
+  - 繳國民年金
+  - 存載具
+  - 躲雨
+  - 問路
+  - 繳管理費
+  - 繳有線電視費
+  - 洗衣服
+  - 叫計程車
+aliases:
+  領錢:
+  - ATM領錢
+  - ATM提款
+  - 用ATM
+  上網:
+  - 連WiFi
+  - 用WiFi
+  列印:
+  - ibon列印
+expected_count: 56

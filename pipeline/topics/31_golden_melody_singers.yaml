@@ -1,0 +1,73 @@
+question: 寫出一位得過金曲獎最佳華語男歌手或女歌手的人
+# scope: winners (not nominees) of 金曲獎 最佳國語/華語男歌手 and 最佳國語/華語女歌手, editions 1-37 (2026).
+# From https://zh.wikipedia.org/zh-tw/金曲獎最佳華語男歌手 and .../金曲獎最佳華語女歌手.
+# Editions 1-2 gave a language-neutral 最佳演唱人 award; only winners for Mandarin records are kept,
+#   so 江蕙 (edition 1) and 洪榮宏 (edition 2) are not answers; 蔡琴 and 殷正洋 are.
+# HUSH counts under his English stage name (exact match only; added 2026-12-19).
+# A-Lin is listed by her Chinese name 黃麗玲 (A-Lin accepted as a hand alias).
+# MC HotDog 熱狗 keeps the official mixed name; 熱狗 and MC熱狗 are accepted.
+# Recheck each July after the ceremony.
+sources:
+- type: manual
+  names:
+  - 殷正洋
+  - 趙傳
+  - 周華健
+  - 張信哲
+  - 齊秦
+  - 張學友
+  - 王力宏
+  - 陳建年
+  - 阿弟仔
+  - 庾澄慶
+  - 陳奕迅
+  - 伍思凱
+  - 黃立行
+  - 李玖哲
+  - 曹格
+  - 周杰倫
+  - 陶喆
+  - 亂彈阿翔
+  - 蕭敬騰
+  - 林俊傑
+  - 方大同
+  - Leo王
+  - 吳青峰
+  - 杜振熙
+  - 崔健
+  - 呂士軒
+  - 張震嶽
+  - 蔡琴
+  - 陳淑樺
+  - 高勝美
+  - 葉蒨文
+  - 張清芳
+  - 齊豫
+  - 順子
+  - 楊乃文
+  - 那英
+  - 張惠妹
+  - 莫文蔚
+  - 王菲
+  - 孫燕姿
+  - 蔡健雅
+  - 蔡依林
+  - 陳珊妮
+  - 林憶蓮
+  - 戴佩妮
+  - 彭佳慧
+  - 艾怡良
+  - 徐佳瑩
+  - 魏如萱
+  - 田馥甄
+  - 黃麗玲
+  - 孫盛希
+  - MC HotDog 熱狗
+  - HUSH
+aliases:
+  黃麗玲:
+  - A-Lin
+  MC HotDog 熱狗:
+  - MC熱狗
+  - MC HotDog
+expected_count: 54

@@ -1,0 +1,70 @@
+question: 寫出一部李安、侯孝賢、楊德昌、蔡明亮或魏德聖導演的電影
+# scope: feature films directed by 李安, 侯孝賢, 楊德昌, 蔡明亮 or 魏德聖 and released by 2026-12.
+# From the filmography tables and navboxes of each director's zh-tw Wikipedia article.
+# Anthology films with a segment they directed count (光陰的故事, 兒子的大玩偶), as co-directed films.
+# Not counted: shorts, TV films, films they only wrote or produced (KANO, 轉彎之後),
+#   and unreleased films (李安's 金山).
+# English titles count (魏德聖's 52Hz, I Love You and BIG; added to the JSON in review 2026-12-19).
+# 蔡明亮: his 11 dramatic features plus the feature-length documentaries 那日下午 and 你的臉;
+#   his Walker series and other shorts are left out.
+# 賽德克·巴萊 is one answer; its two parts 太陽旗 and 彩虹橋 are aliases.
+sources:
+- type: manual
+  names:
+  - 推手
+  - 囍宴
+  - 飲食男女
+  - 理性與感性
+  - 冰風暴
+  - 與魔鬼共騎
+  - 臥虎藏龍
+  - 綠巨人浩克
+  - 斷背山
+  - 色，戒
+  - 胡士托風波
+  - 少年Pi的奇幻漂流
+  - 比利·林恩的中場戰事
+  - 雙子殺手
+  - 就是溜溜的她
+  - 風兒踢踏踩
+  - 在那河畔青草青
+  - 兒子的大玩偶
+  - 風櫃來的人
+  - 冬冬的假期
+  - 童年往事
+  - 戀戀風塵
+  - 尼羅河女兒
+  - 悲情城市
+  - 戲夢人生
+  - 好男好女
+  - 南國再見，南國
+  - 海上花
+  - 千禧曼波
+  - 珈琲時光
+  - 最好的時光
+  - 紅氣球
+  - 刺客聶隱娘
+  - 光陰的故事
+  - 海灘的一天
+  - 青梅竹馬
+  - 恐怖份子
+  - 牯嶺街少年殺人事件
+  - 獨立時代
+  - 麻將
+  - 一一
+  - 青少年哪吒
+  - 愛情萬歲
+  - 河流
+  - 洞
+  - 你那邊幾點
+  - 不散
+  - 天邊一朵雲
+  - 黑眼圈
+  - 臉
+  - 郊遊
+  - 日子
+  - 那日下午
+  - 你的臉
+  - 海角七號
+  - 賽德克·巴萊
+expected_count: 56

@@ -1,0 +1,78 @@
+question: 寫出一支 NBA 球隊
+# scope: the 30 NBA teams as of 2026-12 (2026-27 season).
+# Recheck before scheduling if expansion teams are added.
+# Canonical names are the Taiwan full names (city + nickname) from the
+# team table on https://zh.wikipedia.org/zh-tw/國家籃球協會 (zh-tw variant).
+# Manual list because the wiki cells also carry the English names.
+# City-only aliases are left out when the city has two teams:
+# 洛杉磯 (湖人, 快艇) is not accepted. 紐約 means 尼克 (籃網 is 布魯克林).
+# Nickname-only aliases are accepted even when they are ordinary words
+# (太陽, 國王, 魔術), as the topic brief asks; in an NBA question they are clear.
+sources:
+  - type: manual
+    names:
+      - 波士頓塞爾提克
+      - 布魯克林籃網
+      - 紐約尼克
+      - 費城76人
+      - 多倫多暴龍
+      - 芝加哥公牛
+      - 克里夫蘭騎士
+      - 底特律活塞
+      - 印第安納溜馬
+      - 密爾瓦基公鹿
+      - 亞特蘭大老鷹
+      - 夏洛特黃蜂
+      - 邁阿密熱火
+      - 奧蘭多魔術
+      - 華盛頓巫師
+      - 丹佛金塊
+      - 明尼蘇達灰狼
+      - 奧克拉荷馬雷霆
+      - 波特蘭拓荒者
+      - 猶他爵士
+      - 金州勇士
+      - 洛杉磯快艇
+      - 洛杉磯湖人
+      - 鳳凰城太陽
+      - 沙加緬度國王
+      - 達拉斯獨行俠
+      - 休士頓火箭
+      - 曼非斯灰熊
+      - 紐奧良鵜鶘
+      - 聖安東尼奧馬刺
+# also accept "full name + 隊" (洛杉磯湖人隊)
+suffix: 隊
+# city-only, nickname-only, and nickname + 隊
+aliases:
+  波士頓塞爾提克: [波士頓, 塞爾提克, 塞爾提克隊]
+  布魯克林籃網: [布魯克林, 籃網, 籃網隊]
+  紐約尼克: [紐約, 尼克, 尼克隊]
+  費城76人: [費城, 76人, 76人隊]
+  多倫多暴龍: [多倫多, 暴龍, 暴龍隊]
+  芝加哥公牛: [芝加哥, 公牛, 公牛隊]
+  克里夫蘭騎士: [克里夫蘭, 騎士, 騎士隊]
+  底特律活塞: [底特律, 活塞, 活塞隊]
+  印第安納溜馬: [印第安納, 溜馬, 溜馬隊]
+  密爾瓦基公鹿: [密爾瓦基, 公鹿, 公鹿隊]
+  亞特蘭大老鷹: [亞特蘭大, 老鷹, 老鷹隊]
+  夏洛特黃蜂: [夏洛特, 黃蜂, 黃蜂隊]
+  邁阿密熱火: [邁阿密, 熱火, 熱火隊]
+  奧蘭多魔術: [奧蘭多, 魔術, 魔術隊]
+  華盛頓巫師: [華盛頓, 巫師, 巫師隊]
+  丹佛金塊: [丹佛, 金塊, 金塊隊]
+  明尼蘇達灰狼: [明尼蘇達, 灰狼, 灰狼隊]
+  奧克拉荷馬雷霆: [奧克拉荷馬, 雷霆, 雷霆隊]
+  波特蘭拓荒者: [波特蘭, 拓荒者, 拓荒者隊]
+  猶他爵士: [猶他, 爵士, 爵士隊]
+  金州勇士: [金州, 勇士, 勇士隊]
+  洛杉磯快艇: [快艇, 快艇隊]
+  洛杉磯湖人: [湖人, 湖人隊]
+  鳳凰城太陽: [鳳凰城, 太陽, 太陽隊]
+  沙加緬度國王: [沙加緬度, 國王, 國王隊]
+  達拉斯獨行俠: [達拉斯, 獨行俠, 獨行俠隊]
+  休士頓火箭: [休士頓, 火箭, 火箭隊]
+  曼非斯灰熊: [曼非斯, 灰熊, 灰熊隊]
+  紐奧良鵜鶘: [紐奧良, 鵜鶘, 鵜鶘隊]
+  聖安東尼奧馬刺: [聖安東尼奧, 馬刺, 馬刺隊]
+expected_count: 30
