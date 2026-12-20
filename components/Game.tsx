@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import GuessInput from "./GuessInput";
+import Finished from "./Finished";
 import type { Accepted } from "@/app/api/guess/route";
 import { QUESTION_SECONDS } from "@/lib/keys";
 
@@ -60,7 +61,7 @@ export default function Game({
   // finished: checked first, because questions[current] does not exist past the last one
   if (current === questions.length) {
     const total = results.reduce((sum, x) => sum + (x?.points ?? 0), 0);
-    return <h3>今日總分：{total} 分</h3>;
+    return <Finished total={total} />;
   }
 
   const q = questions[current];

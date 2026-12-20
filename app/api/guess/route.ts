@@ -5,7 +5,8 @@ import { qkeys, dkeys, TTL, SLOTS } from "@/lib/keys";
 import { rarity, getTierFor } from "@/lib/score";
 import { guessLimit } from "@/lib/ratelimit";
 import { normalize } from "@/lib/normalize";
-import { cookies } from "next/headers";
+import { getPlayerId } from "@/lib/player";
+
 
 export type GuessResponse =
   | { status: "wrong" }
@@ -19,9 +20,7 @@ export type GuessResponse =
     };
 export type Accepted = Extract<GuessResponse, { status: "accepted" }>;
 
-// shape of crypto.randomUUID(); any other cookie value is replaced, since pid ends up in Redis keys
-const UUID_RE =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 
 /**
  * Checks a player's guess on the server.
@@ -58,19 +57,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "bad request" }, { status: 400 });
   }
 
-  const store = await cookies();
-  // anonymous player id, issued by the server so the client can't pick or read it
-  let pid = store.get("pid")?.value;
-  if (!pid || !UUID_RE.test(pid)) {
-    pid = crypto.randomUUID();
-    store.set("pid", pid, {
-      httpOnly: true,
-      secure: true,
-      sameSite: "lax",
-      path: "/",
-      maxAge: 60 * 60 * 24 * 365, // one year
-    });
-  }
+
 
   const date = todayTaipei(); // once per request, so lookup and counts use the same day
   const match = await checkGuess(body.guess, date, body.slot);
@@ -100,6 +87,7 @@ export async function POST(request: Request) {
       const p = rarity(c - 1, n - 1, Number(prior));
       const tier = getTierFor(p);
 
+      const pid = await getPlayerId();
       // only the first accepted answer per slot counts toward this player's total
       const playerKey = dkeys(date).player(pid);
       const ptx = redis.multi();

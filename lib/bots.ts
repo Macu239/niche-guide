@@ -1,6 +1,6 @@
 const BOT_COUNT = 50;
 const MU_RATIO = 0.2; // average bot = 20% of the max score
-const SIGMA_RATIO = 0.15; // spread = 10% of the max score
+const SIGMA_RATIO = 0.15; // spread = 15% of the max score
 
 /**
  * Turns a date into the PRNG seed, so each day gets its own fixed set of bots.
