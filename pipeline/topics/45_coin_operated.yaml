@@ -45,9 +45,11 @@ sources:
   - 口罩販賣機
   - 體重計
   - 點唱機
+  - 算命機
+  - 足部按摩機
 aliases:
   投幣式卡拉OK:
   - 卡拉OK機
   - 投幣KTV
   - 卡拉OK
-expected_count: 37
+expected_count: 39

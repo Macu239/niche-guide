@@ -5,6 +5,8 @@ question: 寫出一首周杰倫的歌
 # Also counted (user decision 2026-12-19, "they are still his songs"): the non-album songs
 #   不能說的秘密 (film soundtrack) and 霍元甲 (EP single), and the English titles
 #   Mine Mine, Now You See Me, Mojito and I Do (English input is supported: exact match only).
+# Also counted (review 2026-12-19): his own versions on the 范特西Plus EP (蝸牛, 你比從前快樂, 世界末日)
+#   and the non-album singles 黃金甲, 周大俠, 千山萬水, 天地一鬥, 軌跡, 斷了的弦.
 # Not counted: the Intro track of 最偉大的作品 (not a song).
 # Duets on his own albums count (千里之外, 不該, 說好不哭).
 sources:
@@ -186,4 +188,13 @@ sources:
   - Now You See Me
   - Mojito
   - I Do
-expected_count: 176
+  - 蝸牛
+  - 你比從前快樂
+  - 世界末日
+  - 黃金甲
+  - 周大俠
+  - 千山萬水
+  - 天地一鬥
+  - 軌跡
+  - 斷了的弦
+expected_count: 185

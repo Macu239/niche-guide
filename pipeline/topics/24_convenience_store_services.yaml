@@ -68,14 +68,18 @@ sources:
   - 繳有線電視費
   - 洗衣服
   - 叫計程車
+  - 繳通行費
 aliases:
   領錢:
   - ATM領錢
   - ATM提款
   - 用ATM
+  列印:
+  - ibon列印
   上網:
   - 連WiFi
   - 用WiFi
-  列印:
-  - ibon列印
-expected_count: 56
+  繳通行費:
+  - 繳ETC
+  - 繳ETC通行費
+expected_count: 57

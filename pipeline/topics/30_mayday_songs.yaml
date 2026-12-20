@@ -1,11 +1,10 @@
 question: 寫出一首五月天的歌
 # scope: every track on 五月天's 9 studio albums, as of 2026-12 (五月天第一張創作專輯 1999 to 自傳 2016).
 # Track lists from the zh-tw Wikipedia article of each album; the English subtitles are dropped.
-# 第二人生 has two editions (末日版, 明日版); both track lists are merged (明日 is only on 明日版).
-# Not counted: songs that were never on a studio album (知足, 離開地球表面, 戀愛ING),
-#   the 前傳 intro of 為愛而生, bonus tracks (20, 12, T 121 3121), the second 垃圾車 (朋友版),
-#   (review 2026-12-19 in the JSON: non-album songs and the English titles HOSEE, OAOA,
-#   What's Your Story now count; this YAML still lists the original scope).
+# 第二人生 has two editions (末日版, 明日版); both track lists are merged.
+# Review 2026-12-19: removed 2012, 明日 and 胎音; added the non-album songs 知足, 離開地球表面, 戀愛ING,
+#   盛夏光年, 傷心的人別聽慢歌, 步步 and the English titles HOSEE, OAOA, What's Your Story.
+# Not counted: the 前傳 intro of 為愛而生, bonus tracks (20, 12, T 121 3121), the second 垃圾車 (朋友版).
 # Mixed titles keep the official form (I Love You 無望, OK啦！, 你說那 C 和弦就是...).
 sources:
 - type: manual
@@ -79,7 +78,6 @@ sources:
   - 寵上天
   - 米老鼠
   - 一千個世紀
-  - 胎音
   - 突然好想你
   - 生存以上 生活以下
   - 你不是真正的快樂
@@ -92,7 +90,6 @@ sources:
   - 如煙
   - 後青春期的詩
   - 笑忘歌
-  - '2012'
   - 倉頡
   - 洗衣機
   - 歪腰
@@ -104,7 +101,6 @@ sources:
   - 第二人生
   - 諾亞方舟
   - 有些事現在不做 一輩子都不會做了
-  - 明日
   - 如果我們不曾相遇
   - 成名在望
   - 好好（想把你寫成一首歌）
@@ -119,4 +115,13 @@ sources:
   - 任意門
   - 轉眼
   - 你說那 C 和弦就是...
-expected_count: 109
+  - 知足
+  - 離開地球表面
+  - 戀愛ING
+  - 盛夏光年
+  - 傷心的人別聽慢歌
+  - 步步
+  - OAOA
+  - HOSEE
+  - What's Your Story
+expected_count: 115

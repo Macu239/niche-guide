@@ -7,7 +7,7 @@ question: 寫出一部周星馳、成龍或劉德華主演的電影
 # Canonical titles are the Taiwan release titles where they differ and are known
 #   (齊天大聖東遊記, 威龍闖天關, 整人專家, 免死金牌, 尖峰時刻); Hong Kong titles are aliases.
 # Films shared by two of them count once (賭俠, 夏日福星, 火燒島, 新少林寺, 整人專家, 玻璃樽).
-# Review 2026-12-19 (applied to the JSON only, not to this list): deleted 砲彈飛車, 砲彈飛車2 (成龍 supporting)
+# Review 2026-12-19: deleted 砲彈飛車, 砲彈飛車2 (成龍 supporting)
 #   and 特工爺爺 (劉德華 supporting); added 計畫 aliases (A計畫, 飛鷹計畫, 寶貝計畫, 獵鷹計畫, A計畫續集).
 # TO RECHECK (kept for now, leading role unsure): 熱血合唱團, 曾經相愛的我們, 無名之輩：意義非凡, 迷你特工隊, 風雨同路.
 sources:
@@ -72,12 +72,10 @@ sources:
   - 龍拳
   - 師弟出馬
   - 殺手壕
-  - 砲彈飛車
   - 龍少爺
   - A計劃
   - 奇謀妙計五福星
   - 龍騰虎躍
-  - 砲彈飛車2
   - 快餐車
   - 迷你特工隊
   - 威龍猛探
@@ -260,7 +258,6 @@ sources:
   - 失孤
   - 解救吾先生
   - 賭城風雲III
-  - 特工爺爺
   - 偷天特務
   - 拆彈專家
   - 俠盜聯盟
@@ -284,8 +281,11 @@ aliases:
   - 西遊記第壹佰零壹回之月光寶盒
   齊天大聖西遊記:
   - 西遊記大結局之仙履奇緣
-  醉拳2:
-  - 醉拳II
+  A計劃:
+  - A計畫
   A計劃續集:
   - A計劃2
-expected_count: 266
+  - A計畫續集
+  醉拳2:
+  - 醉拳II
+expected_count: 263

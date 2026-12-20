@@ -2,8 +2,8 @@ question: 寫出一種夜市遊戲
 # Hand-written (no single source list). As of 2026-12.
 # Inclusion rule: a game or play stall you pay to play at a Taiwanese night market. Food stalls do not count.
 # 擲骰子 (the 香腸攤 dice game, 十八啦) is kept: it is a classic 夜市 game, with sausages as the prize.
-# Unsure: 碰碰車, 跳跳床 (kids' rides rather than games), 釣蝦 (more often a separate 釣蝦場),
-#   扭蛋機, 拉霸, 吹箭, 丟沙包 (less common stalls).
+# Review 2026-12-19: removed 跳跳床, 扭蛋機 and 拉霸; added 射箭.
+# Unsure: 碰碰車 (a kids' ride rather than a game), 釣蝦 (more often a separate 釣蝦場), 吹箭, 丟沙包.
 sources:
 - type: manual
   names:
@@ -28,14 +28,12 @@ sources:
   - 麻將賓果
   - 釣鴨子
   - 釣魚
-  - 扭蛋機
   - 碰碰車
-  - 跳跳床
-  - 拉霸
   - 吹箭
   - 丟沙包
+  - 射箭
 aliases:
   打靶:
   - 射BB彈
   - BB槍
-expected_count: 27
+expected_count: 25

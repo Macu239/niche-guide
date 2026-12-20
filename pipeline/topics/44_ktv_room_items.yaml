@@ -77,4 +77,6 @@ sources:
   - 筷子
   - 牙籤
   - 監視器
-expected_count: 69
+  - 炸雞
+  - 冰淇淋
+expected_count: 71

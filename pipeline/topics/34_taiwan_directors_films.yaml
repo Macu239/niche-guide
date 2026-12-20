@@ -4,7 +4,7 @@ question: 寫出一部李安、侯孝賢、楊德昌、蔡明亮或魏德聖導�
 # Anthology films with a segment they directed count (光陰的故事, 兒子的大玩偶), as co-directed films.
 # Not counted: shorts, TV films, films they only wrote or produced (KANO, 轉彎之後),
 #   and unreleased films (李安's 金山).
-# English titles count (魏德聖's 52Hz, I Love You and BIG; added to the JSON in review 2026-12-19).
+# English titles count (魏德聖's 52Hz, I Love You and BIG; added in review 2026-12-19).
 # 蔡明亮: his 11 dramatic features plus the feature-length documentaries 那日下午 and 你的臉;
 #   his Walker series and other shorts are left out.
 # 賽德克·巴萊 is one answer; its two parts 太陽旗 and 彩虹橋 are aliases.
@@ -67,4 +67,6 @@ sources:
   - 你的臉
   - 海角七號
   - 賽德克·巴萊
-expected_count: 56
+  - 52Hz, I Love You
+  - BIG
+expected_count: 58

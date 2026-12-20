@@ -97,4 +97,8 @@ sources:
   - 雞肉蛋餅
   - 鍋燒意麵
   - 阿華田
-expected_count: 88
+  - 熱狗捲
+  - 小熱狗
+  - 蛋吐司
+  - 熱狗蛋吐司
+expected_count: 92

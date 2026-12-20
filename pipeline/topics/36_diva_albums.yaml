@@ -2,7 +2,7 @@ question: 寫出一張蔡依林、張惠妹或 S.H.E 的專輯
 # scope: studio albums of 蔡依林, 張惠妹 (including the 阿密特 albums) and S.H.E, as of 2026-12.
 # From the zh-tw Wikipedia discography articles (蔡依林音樂作品, 張惠妹音樂作品列表, S.H.E音樂作品列表).
 # Not counted: compilations, live albums, EPs (S.H.E 永遠都在), covers albums (蔡依林 愛的練習語, 張惠妹 歌聲妹影).
-# English titles count (added to the JSON in review 2026-12-19):
+# English titles count (added in review 2026-12-19):
 #   蔡依林 Don't Stop, Show Your Love, Lucky Number, J-Game, Myself, Muse, Ugly Beauty, Pleasure;
 #   張惠妹 Bad Boy, Star, Damalagaw; S.H.E Super Star, Play, SHERO.
 # 1019 (digits only) is kept. Mixed titles keep the official form (特務J, ENCORE 安可！！, 我的電台 FM S.H.E).
@@ -40,4 +40,18 @@ sources:
   - 不想長大
   - 我的電台 FM S.H.E
   - 花又開好了
-expected_count: 31
+  - Myself
+  - Muse
+  - Ugly Beauty
+  - Pleasure
+  - Lucky Number
+  - J-Game
+  - Don't Stop
+  - Show Your Love
+  - Bad Boy
+  - Star
+  - Damalagaw
+  - Super Star
+  - Play
+  - SHERO
+expected_count: 45

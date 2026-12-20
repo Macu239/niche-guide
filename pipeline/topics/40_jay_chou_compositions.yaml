@@ -2,15 +2,15 @@ question: 寫出一首周杰倫作曲、但不是他自己唱的歌
 # scope: released songs credited to 周杰倫 as composer and sung by someone else, as of 2026-12.
 # From https://zh.wikipedia.org/zh-tw/周杰倫創作作品列表 (table of songs written for other singers).
 # Songs where 周杰倫 is listed as a singer (duets with him) are dropped.
-#   屋頂 counts: the listed recording is by 吳宗憲 and 溫嵐.
+#   Review 2026-12-19: 屋頂 removed (the well-known recording is the 周杰倫 + 溫嵐 duet), and so are
+#   蝸牛, 你比從前快樂 and 世界末日, which he also released himself on the 范特西Plus EP.
 # 聽見下雨的聲音 is left out: written for 魏如昀 but also released on his own album 哎呦，不錯哦.
 # English titles count (YOU WILL GET MY HEART, LA MUSICA, GIRL POWER, I can fly, Jesus Fashion, AMIGO;
-#   added to the JSON 2026-12-19, not to the names list below).
+#   added 2026-12-19).
 # 美人魚 here is the 徐若瑄 song (2006); his own 美人魚 (2014) is a different song.
 sources:
 - type: manual
   names:
-  - 世界末日
   - 哈啦
   - 野孩子
   - 你走
@@ -27,7 +27,6 @@ sources:
   - 重傷的汗水
   - 姐 妳睡了嗎
   - 禁止悲傷
-  - 蝸牛
   - 一天一天
   - 催淚
   - 離開你 不得已
@@ -36,8 +35,6 @@ sources:
   - 愛情俘虜
   - 打開愛
   - 溫柔壞男人
-  - 你比從前快樂
-  - 屋頂
   - 平衡點
   - 放我一個人
   - 傷心的樹
@@ -173,4 +170,10 @@ sources:
   - 等風雨經過
   - 叱吒風雲
   - 星動力
-expected_count: 163
+  - YOU WILL GET MY HEART
+  - LA MUSICA
+  - GIRL POWER
+  - I can fly
+  - Jesus Fashion
+  - AMIGO
+expected_count: 165
