@@ -8,6 +8,8 @@ question: 寫出一件可以在便利商店做的事
 # Bill payments are separate answers by bill type (繳水費, 繳電費 ...), plus the general 繳費.
 # Everyday uses that need no purchase count too: 上廁所, 吹冷氣, 躲雨, 問路 (unsure: 躲雨, 問路).
 # Unsure: 洗衣服 (only some 全家 stores), 叫計程車 (ibon/kiosk feature), 存錢 (deposit ATMs are in some stores only).
+# Added after the 12-21 playtest: 寫作業, 睡覺 (seating area), and the aliases 大便/尿尿/拉屎 (上廁所), 吃晚餐/吃東西/吃飯 (內用).
+# Special answer, for a later feature (not accepted for now): 偷東西.
 # Not counted: 買彩券 (lottery is not sold in convenience stores), 寄信 (no postal service), 買郵票 (product).
 sources:
 - type: manual
@@ -69,6 +71,8 @@ sources:
   - 洗衣服
   - 叫計程車
   - 繳通行費
+  - 寫作業
+  - 睡覺
 aliases:
   領錢:
   - ATM領錢
@@ -82,4 +86,25 @@ aliases:
   繳通行費:
   - 繳ETC
   - 繳ETC通行費
-expected_count: 57
+  上廁所:
+  - 大便
+  - 尿尿
+  - 拉屎
+  內用:
+  - 吃晚餐
+  - 吃東西
+  - 吃飯
+  寫作業:
+  - 寫功課
+  - 做功課
+  - 讀書
+  - 念書
+  - 唸書
+  - 自習
+  - K書
+  睡覺:
+  - 午睡
+  - 睡午覺
+  - 打瞌睡
+  - 補眠
+expected_count: 59
