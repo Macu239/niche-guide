@@ -27,3 +27,11 @@ export async function getPlayerId(): Promise<string> {
 
   return pid;
 }
+
+export async function readPlayerId(): Promise<string | null> {
+  const pid = (await cookies()).get("pid")?.value;
+  if (pid && UUID_RE.test(pid)) {
+    return pid;
+  }
+  return null;
+}

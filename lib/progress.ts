@@ -63,7 +63,28 @@ export function outcomeTier(o: Outcome | undefined): number {
  */
 export function summarize(results: Outcome[]) {
   const tiers = results.map(outcomeTier);
-  const total = results.reduce((s, o) => s + (o && o.status === "accepted" ? o.points : 0), 0);
+  const total = results.reduce(
+    (s, o) => s + (o && o.status === "accepted" ? o.points : 0),
+    0,
+  );
   const furthest = Math.max(-1, ...tiers);
   return { tiers, total, furthest, found: tiers.filter((t) => t >= 0).length };
+}
+
+export function mergeResults(
+  questions: DayQuestion[],
+  local: Outcome[],
+  played: Record<number, Accepted>,
+): Outcome[] {
+  const out: Outcome[] = [];
+
+  for (let i = 0; i < questions.length; i++) {
+    const server = played[questions[i].slot];
+    const client = local[i];
+    if (server === undefined && client === undefined) break;
+
+    out.push(server ?? client); //always pick server side record first
+  }
+
+  return out;
 }

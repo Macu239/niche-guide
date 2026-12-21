@@ -7,7 +7,13 @@ import TrailStrip from "./trail/TrailStrip";
 import Header from "./Header";
 import type { Accepted } from "@/app/api/guess/route";
 import { QUESTION_SECONDS } from "@/lib/keys";
-import { loadDay, saveDay, outcomeTier, type DayQuestion, type Outcome } from "@/lib/progress";
+import {
+  loadDay,
+  saveDay,
+  outcomeTier,
+  type DayQuestion,
+  type Outcome, mergeResults
+} from "@/lib/progress";
 import { TIER_INFO } from "@/lib/tiers";
 
 /**
@@ -17,7 +23,22 @@ import { TIER_INFO } from "@/lib/tiers";
  */
 function resultSentence(o: Outcome): string {
   const t = outcomeTier(o);
-  return o && o.status === "accepted" ? `走到了${TIER_INFO[t].env}，${TIER_INFO[t].name}，${o.points} 分` : "時間到，0 分";
+  return o && o.status === "accepted"
+    ? `走到了${TIER_INFO[t].env}，${TIER_INFO[t].name}，${o.points} 分`
+    : "時間到，0 分";
+}
+
+/** Runs once, on the first render: localStorage + server → the starting state. */
+function initialState(
+  questions: DayQuestion[],
+  date: string,
+  played: Record<number, Accepted>,
+) {
+  const saved = loadDay(date); // read localStorage once
+  const results = mergeResults(questions, saved?.results ?? [], played);
+  const current = Math.min(results.length, saved?.current ?? Infinity);
+  const deadline = saved?.deadline ?? Date.now() + QUESTION_SECONDS * 1000;
+  return { current, results, deadline };
 }
 
 /**
@@ -26,10 +47,19 @@ function resultSentence(o: Outcome): string {
  * @param questions - Today's questions with their slot and text.
  * @param date - The Taipei date (YYYY-MM-DD).
  */
-export default function Game({ questions, date }: { questions: DayQuestion[]; date: string }) {
-  const [current, setCurrent] = useState(() => loadDay(date)?.current ?? 0);
-  const [results, setResults] = useState<Outcome[]>(() => loadDay(date)?.results ?? []);
-  const [deadline, setDeadline] = useState(() => loadDay(date)?.deadline ?? Date.now() + QUESTION_SECONDS * 1000);
+export default function Game({
+  questions,
+  date,
+  played,
+}: {
+  questions: DayQuestion[];
+  date: string;
+  played: Record<number, Accepted>;
+}) {
+  const [init] = useState(() => initialState(questions, date, played));
+  const [current, setCurrent] = useState(init.current);
+  const [results, setResults] = useState<Outcome[]>(init.results);
+  const [deadline, setDeadline] = useState(init.deadline);
 
   useEffect(() => {
     // v2 also keeps the question texts, so past days can be shown later
@@ -73,7 +103,12 @@ export default function Game({ questions, date }: { questions: DayQuestion[]; da
           question={q}
           outcome={r}
           earlier={earlier}
-          runningTotal={results.slice(0, current + 1).reduce((s, o) => s + (o && o.status === "accepted" ? o.points : 0), 0)}
+          runningTotal={results
+            .slice(0, current + 1)
+            .reduce(
+              (s, o) => s + (o && o.status === "accepted" ? o.points : 0),
+              0,
+            )}
           remaining={questions.length - current - 1}
           onNext={() => {
             setCurrent((c) => c + 1);
@@ -105,7 +140,9 @@ export default function Game({ questions, date }: { questions: DayQuestion[]; da
             prompt={
               <>
                 <h2 className="question">{q.text}</h2>
-                <p className="question-hint">任何正確答案都算。越少人想到，走得越深。</p>
+                <p className="question-hint">
+                  任何正確答案都算。越少人想到，走得越深。
+                </p>
               </>
             }
             onAccepted={(a: Accepted) => record(a)}

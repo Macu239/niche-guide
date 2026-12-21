@@ -27,6 +27,7 @@ export function dkeys(date: string) {
   return {
     // hash: slot -> points of that player's first accepted answer
     player: (pid: string) => `${p}:player:${pid}`,
+    answers: (pid: string) => `${p}:answers:${pid}`,
     bots: `${p}:scores:bots`, // sorted set: bot:1..bot:50 -> total
     real: `${p}:scores:real`, // sorted set: pid -> total (used in piece 3)
   };

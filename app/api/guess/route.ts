@@ -6,7 +6,7 @@ import { rarity, getTierFor } from "@/lib/score";
 import { guessLimit } from "@/lib/ratelimit";
 import { normalize } from "@/lib/normalize";
 import { getPlayerId } from "@/lib/player";
-
+import { TIER_INFO } from "@/lib/tiers";
 
 export type GuessResponse =
   | { status: "wrong" }
@@ -19,8 +19,6 @@ export type GuessResponse =
       points: number;
     };
 export type Accepted = Extract<GuessResponse, { status: "accepted" }>;
-
-
 
 /**
  * Checks a player's guess on the server.
@@ -57,11 +55,37 @@ export async function POST(request: Request) {
     return Response.json({ error: "bad request" }, { status: 400 });
   }
 
-
-
   const date = todayTaipei(); // once per request, so lookup and counts use the same day
-  const match = await checkGuess(body.guess, date, body.slot);
   const k = qkeys(date, body.slot);
+  //player replay validation:
+  const pid = await getPlayerId();
+  const playerKey = dkeys(date).player(pid);
+  const answersKey = dkeys(date).answers(pid);
+  const slot = String(body.slot);
+  const checking = redis.multi();
+  checking.hget(playerKey, slot);
+  checking.hget(answersKey, slot);
+  const [prev, prevId] = await checking.exec<[number | null, string | null]>();
+
+  if (prev !== null) {
+    const canonical = prevId
+      ? await redis.hget<string>(k.canonical, prevId)
+      : null;
+    const info = TIER_INFO.find((t) => t.points === prev);
+    const details: GuessResponse = {
+      status: "accepted",
+      id: prevId === null ? "" : String(prevId),
+      canonical: canonical ?? "已作答",
+      tier: info?.name ?? "大眾",
+      points: prev,
+    };
+    return Response.json({
+      ok: true,
+      details,
+    });
+  }
+
+  const match = await checkGuess(body.guess, date, body.slot);
   let details: GuessResponse;
   if (!match) {
     details = { status: "wrong" };
@@ -87,12 +111,13 @@ export async function POST(request: Request) {
       const p = rarity(c - 1, n - 1, Number(prior));
       const tier = getTierFor(p);
 
-      const pid = await getPlayerId();
       // only the first accepted answer per slot counts toward this player's total
-      const playerKey = dkeys(date).player(pid);
+
       const ptx = redis.multi();
-      ptx.hsetnx(playerKey, String(body.slot), tier.points);
+      ptx.hsetnx(playerKey, slot, tier.points);
+      ptx.hsetnx(answersKey, slot, match.id); //match.id = answer id
       ptx.expire(playerKey, TTL);
+      ptx.expire(answersKey, TTL);
       await ptx.exec();
 
       details = {

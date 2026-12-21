@@ -6,18 +6,27 @@ import { qkeys, SLOTS } from "@/lib/keys";
 import { todayTaipei } from "@/lib/date";
 import type { DayQuestion } from "@/lib/progress";
 import Header from "@/components/Header";
+import { readPlayerId } from "@/lib/player";
+import { getPlayed } from "@/lib/played";
 
 /** Reads today's question texts from Redis and starts the game, or says there are none. */
 async function TodayGame() {
   await connection(); // "this part runs per request", so new Date() is the real today
   const date = todayTaipei();
   const keys = Array.from({ length: SLOTS }, (_, i) => qkeys(date, i + 1).text);
-  const texts = await redis.mget<(string | null)[]>(...keys);
+
+  //re-play validation
+  const pid = await readPlayerId();
+  const [played, texts] = await Promise.all([
+    pid ? getPlayed(date, pid) : {},
+    redis.mget<(string | null)[]>(...keys),
+  ]);
+
   const qs = texts
     .map((text, i) => ({ slot: i + 1, text }))
     .filter((q): q is DayQuestion => q.text !== null);
   if (qs.length === 0) return <NoQuestions date={date} />;
-  return <GameClient questions={qs} date={date} />;
+  return <GameClient questions={qs} date={date} played={played} />;
 }
 
 /**
@@ -37,7 +46,13 @@ function NoQuestions({ date }: { date: string }) {
 /** The day's game. The loading line keeps the layout steady while Redis answers. */
 export default function Home() {
   return (
-    <Suspense fallback={<p role="status" className="loading">載入中…</p>}>
+    <Suspense
+      fallback={
+        <p role="status" className="loading">
+          載入中…
+        </p>
+      }
+    >
       <TodayGame />
     </Suspense>
   );
