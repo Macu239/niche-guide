@@ -1,0 +1,1 @@
+ALTER TABLE "answers" ADD COLUMN "joke" boolean DEFAULT false NOT NULL;

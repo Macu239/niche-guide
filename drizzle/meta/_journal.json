@@ -22,6 +22,13 @@
       "when": 1797762479438,
       "tag": "0002_wide_longshot",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798055720708,
+      "tag": "0003_low_tyrannus",
+      "breakpoints": true
     }
   ]
 }

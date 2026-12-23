@@ -19,6 +19,7 @@ async function clearSlot(k: ReturnType<typeof qkeys>) {
     k.pinyin,
     k.count,
     k.total,
+    k.jokes,
   );
 }
 
@@ -35,6 +36,7 @@ export async function seedSlot(date: string, slot: number): Promise<string> {
   const pinyinObj: Record<string, string> = {};
   const canonicalObj: Record<string, string> = {};
   const priorObj: Record<string, number> = {};
+  const jokeIds: string[] = [];
   const k = qkeys(date, slot);
 
   const [q] = await db
@@ -64,6 +66,7 @@ export async function seedSlot(date: string, slot: number): Promise<string> {
   for (const a of ans) {
     canonicalObj[a.id] = a.canonical;
     priorObj[a.id] = a.prior;
+    if (a.joke) jokeIds.push(String(a.id));
   }
 
   // highest prior first, so a shared pinyin goes to the more common answer
@@ -86,7 +89,12 @@ export async function seedSlot(date: string, slot: number): Promise<string> {
 
   // seed redis with the question and its answers for the given date and slot
   const tx = redis.multi();
-  tx.del(k.text, k.aliases, k.canonical, k.prior, k.pinyin);
+  tx.del(k.text, k.aliases, k.canonical, k.prior, k.pinyin, k.jokes);
+  const [first, ...rest] = jokeIds;
+  if (first !== undefined) {
+    tx.sadd(k.jokes, first, ...rest);
+    tx.expire(k.jokes, TTL);
+  }
   tx.set(k.text, q.text);
   tx.hset(k.aliases, aliasObj); //plural, multiple aliases can map to the same answer id
   tx.hset(k.canonical, canonicalObj); //singular, only one canonical name per answer id

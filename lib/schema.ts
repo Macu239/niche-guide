@@ -70,6 +70,7 @@ export const answers = pgTable(
     prior: doublePrecision("prior").notNull(),
     count: integer("count").notNull().default(0),
     approved: boolean("approved").notNull().default(false),
+    joke: boolean("joke").notNull().default(false),
   },
   (t) => [unique().on(t.id, t.qid), unique().on(t.qid, t.canonical)],
 );

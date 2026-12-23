@@ -1,5 +1,11 @@
 "use client";
-import { useState, useEffect, useEffectEvent, useRef, type ReactNode } from "react";
+import {
+  useState,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  type ReactNode,
+} from "react";
 import type { GuessResponse, Accepted } from "@/app/api/guess/route";
 import { QUESTION_SECONDS } from "@/lib/keys";
 
@@ -8,7 +14,8 @@ type Msg =
   | { kind: "miss" }
   | { kind: "confirm"; canonical: string; typed: string }
   | { kind: "limit" }
-  | { kind: "error" };
+  | { kind: "error" }
+  | { kind: "joke"; canonical: string };
 
 const LIMIT_PAUSE_MS = 3000;
 
@@ -111,6 +118,9 @@ export default function GuessInput({
       if (d?.status === "wrong") {
         setMsg({ kind: "miss" });
         setText("");
+      } else if (d?.status === "joke") {
+        setMsg({ kind: "joke", canonical: d.canonical });
+        setText("");
       } else if (d?.status === "confirm") {
         setMsg({ kind: "confirm", canonical: d.canonical, typed: input });
         setText(d.canonical);
@@ -163,7 +173,10 @@ export default function GuessInput({
         aria-valuenow={secondsLeft}
         className="timer-bar"
       >
-        <div className="timer-bar__fill" style={{ width: `${(secondsLeft / QUESTION_SECONDS) * 100}%` }} />
+        <div
+          className="timer-bar__fill"
+          style={{ width: `${(secondsLeft / QUESTION_SECONDS) * 100}%` }}
+        />
       </div>
 
       {prompt}
@@ -183,13 +196,20 @@ export default function GuessInput({
           onChange={(e) => setText(e.target.value)}
           className="answer-box"
         />
-        <button type="button" onClick={() => void submit(text)} disabled={loading || paused} className="btn btn--send">
+        <button
+          type="button"
+          onClick={() => void submit(text)}
+          disabled={loading || paused}
+          className="btn btn--send"
+        >
           {msg.kind === "confirm" ? "確認" : loading ? "送出中" : "送出"}
         </button>
       </div>
 
       <div aria-live="polite" className="message">
-        {msg.kind === "hint" && <p className="muted">答錯不扣分，可以一直試。</p>}
+        {msg.kind === "hint" && (
+          <p className="muted">答錯不扣分，可以一直試。</p>
+        )}
         {msg.kind === "miss" && (
           <p>
             <strong>不在答案中</strong>
@@ -201,19 +221,32 @@ export default function GuessInput({
           <p>
             你是說 <strong>{msg.canonical}</strong> 嗎？
             <br />
-            <span className="message__sub">你輸入的是「{msg.typed}」。按確認送出，或直接改掉。</span>
+            <span className="message__sub">
+              你輸入的是「{msg.typed}」。按確認送出，或直接改掉。
+            </span>
           </p>
         )}
         {msg.kind === "limit" && (
           <p role="alert" className="message--alert">
             <strong>太快了，休息一下</strong>
             <br />
-            <span className="message__sub">送出鍵 3 秒後恢復。計時沒有暫停。</span>
+            <span className="message__sub">
+              送出鍵 3 秒後恢復。計時沒有暫停。
+            </span>
           </p>
         )}
         {msg.kind === "error" && (
           <p role="alert" className="message--alert">
             <strong>發生錯誤，請再試一次</strong>
+          </p>
+        )}
+        {msg.kind === "joke" && (
+          <p className="message--joke">
+            <strong>{msg.canonical}</strong>？ 蠻好笑，但這題不算
+            <br />
+            <span className="message__sub">
+              {/* e.g. 換一個認真的答案，時間還在跑。 */}
+            </span>
           </p>
         )}
       </div>

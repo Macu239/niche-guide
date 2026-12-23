@@ -17,7 +17,8 @@ export type GuessResponse =
       canonical: string;
       tier: string;
       points: number;
-    };
+    }
+  | { status: "joke"; canonical: string };
 export type Accepted = Extract<GuessResponse, { status: "accepted" }>;
 
 /**
@@ -99,34 +100,38 @@ export async function POST(request: Request) {
   } else {
     const canonical = match.canonical;
     if (match.via === "canonical") {
-      const tx = redis.multi();
-      tx.hincrby(k.count, match.id, 1);
-      tx.incr(k.total);
-      tx.hget(k.prior, match.id);
-      tx.expire(k.count, TTL);
-      tx.expire(k.total, TTL);
-      const [c, n, prior] =
-        await tx.exec<[number, number, number | null, number, number]>();
-      if (prior === null) throw new Error(`prior not found for ${match.id}`);
-      const p = rarity(c - 1, n - 1, Number(prior));
-      const tier = getTierFor(p);
+      if (await redis.sismember(k.jokes, match.id)) {
+        details = { status: "joke", canonical };
+      } else {
+        const tx = redis.multi();
+        tx.hincrby(k.count, match.id, 1);
+        tx.incr(k.total);
+        tx.hget(k.prior, match.id);
+        tx.expire(k.count, TTL);
+        tx.expire(k.total, TTL);
+        const [c, n, prior] =
+          await tx.exec<[number, number, number | null, number, number]>();
+        if (prior === null) throw new Error(`prior not found for ${match.id}`);
+        const p = rarity(c - 1, n - 1, Number(prior));
+        const tier = getTierFor(p);
 
-      // only the first accepted answer per slot counts toward this player's total
+        // only the first accepted answer per slot counts toward this player's total
 
-      const ptx = redis.multi();
-      ptx.hsetnx(playerKey, slot, tier.points);
-      ptx.hsetnx(answersKey, slot, match.id); //match.id = answer id
-      ptx.expire(playerKey, TTL);
-      ptx.expire(answersKey, TTL);
-      await ptx.exec();
+        const ptx = redis.multi();
+        ptx.hsetnx(playerKey, slot, tier.points);
+        ptx.hsetnx(answersKey, slot, match.id); //match.id = answer id
+        ptx.expire(playerKey, TTL);
+        ptx.expire(answersKey, TTL);
+        await ptx.exec();
 
-      details = {
-        status: "accepted",
-        id: match.id,
-        canonical,
-        tier: tier.name,
-        points: tier.points,
-      };
+        details = {
+          status: "accepted",
+          id: match.id,
+          canonical,
+          tier: tier.name,
+          points: tier.points,
+        };
+      }
     } else {
       details = { status: "confirm", canonical };
     }

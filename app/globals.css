@@ -328,6 +328,16 @@ body {
   color: var(--color-alert);
 }
 
+/* a recognized joke: friendly, not an error; the question stays open */
+.message--joke {
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--color-accent);
+}
+
+.message--joke strong {
+  color: var(--color-accent);
+}
+
 /* ---------- 6. Points screen ---------- */
 .reveal {
   display: flex;

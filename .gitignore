@@ -45,6 +45,7 @@ AGENTS.md
 
 # answer banks (source of truth is Postgres)
 data/questions/
+data/review/
 
 pipeline/.venv/
 

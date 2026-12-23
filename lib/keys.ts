@@ -13,6 +13,7 @@ export function qkeys(date: string, q: number) {
     total: `${p}:total`,
     pinyin: `${p}:pinyin`,
     misses: `${p}:misses`,
+    jokes: `${p}:jokes`, // set of answer ids that are jokes
   };
 }
 
