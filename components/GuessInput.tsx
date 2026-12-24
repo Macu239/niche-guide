@@ -242,11 +242,9 @@ export default function GuessInput({
         )}
         {msg.kind === "joke" && (
           <p className="message--joke">
-            <strong>{msg.canonical}</strong>？ 蠻好笑，但這題不算
+            <strong>{msg.canonical}</strong>？蠻好笑，但這題不算
             <br />
-            <span className="message__sub">
-              {/* e.g. 換一個認真的答案，時間還在跑。 */}
-            </span>
+            <span className="message__sub">換一個認真的答案，時間還在跑。</span>
           </p>
         )}
       </div>

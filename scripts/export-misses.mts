@@ -2,26 +2,8 @@ import { eq, desc, inArray } from "drizzle-orm";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { db, client } from "@/lib/db"; // client: to close the connection at the end
 import { misses, questions, answers } from "@/lib/schema";
+import type { Entry } from "@/lib/review";
 
-export type Decision =
-  | { type: "alias"; aid: number; note?: string }
-  | { type: "new"; canonical: string; prior: number; note?: string }
-  | { type: "joke"; note?: string }
-  | { type: "reject"; note?: string };
-
-export type ReviewMiss = {
-  id: number;
-  guess: string;
-  count: number;
-  decision: Decision | null;
-};
-
-export type Entry = {
-  qid: number;
-  question: string;
-  answers: { id: number; canonical: string }[];
-  misses: ReviewMiss[];
-};
 
 const rows = await db
   .select({

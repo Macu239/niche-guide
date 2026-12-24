@@ -1,4 +1,4 @@
-import type { Entry } from "@/scripts/export-misses.mts";
+import type { Entry } from "@/lib/review";
 import { readFileSync } from "node:fs";
 import { client, db } from "@/lib/db";
 import { misses, answers, aliases } from "@/lib/schema";
