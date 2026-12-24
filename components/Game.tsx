@@ -12,7 +12,8 @@ import {
   saveDay,
   outcomeTier,
   type DayQuestion,
-  type Outcome, mergeResults
+  type Outcome,
+  mergeResults,
 } from "@/lib/progress";
 import { TIER_INFO } from "@/lib/tiers";
 
@@ -35,7 +36,11 @@ function initialState(
   played: Record<number, Accepted>,
 ) {
   const saved = loadDay(date); // read localStorage once
-  const results = mergeResults(questions, saved?.results ?? [], played);
+  const results = mergeResults(
+    questions.map((q) => q.slot),
+    saved?.results ?? [],
+    played,
+  );
   const current = Math.min(results.length, saved?.current ?? Infinity);
   const deadline = saved?.deadline ?? Date.now() + QUESTION_SECONDS * 1000;
   return { current, results, deadline };

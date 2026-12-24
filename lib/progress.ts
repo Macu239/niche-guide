@@ -72,14 +72,14 @@ export function summarize(results: Outcome[]) {
 }
 
 export function mergeResults(
-  questions: DayQuestion[],
+  slots: number[],
   local: Outcome[],
   played: Record<number, Accepted>,
 ): Outcome[] {
   const out: Outcome[] = [];
 
-  for (let i = 0; i < questions.length; i++) {
-    const server = played[questions[i].slot];
+  for (let i = 0; i < slots.length; i++) {
+    const server = played[slots[i]];
     const client = local[i];
     if (server === undefined && client === undefined) break;
 
@@ -87,4 +87,48 @@ export function mergeResults(
   }
 
   return out;
+}
+
+export type DayStatus =
+  | { kind: "new" }
+  | {
+      kind: "playing";
+      current: number;
+      total: number;
+      points: number;
+      tiers: number[];
+      secondsLeft: number | null;
+    }
+  | { kind: "done"; points: number; furthest: number; tiers: number[] };
+
+export function dayStatus(
+  saved: SavedDay | null,
+  played: Record<number, Accepted>,
+  slots: number[],
+  now: number,
+): DayStatus {
+  // merge: server first, then local (you already have the function)
+  const mergedResult = mergeResults(slots, saved?.results ?? [], played);
+  // summarize the merged results -> tiers, total, furthest
+  const summary = summarize(mergedResult ?? []);
+
+  if (saved === null && Object.keys(played).length === 0)
+    return { kind: "new" };
+  if (mergedResult.length >= slots.length)
+    return {
+      kind: "done",
+      points: summary.total,
+      furthest: summary.furthest,
+      tiers: summary.tiers,
+    };
+  return {
+    kind: "playing",
+    current: mergedResult.length,
+    total: slots.length, //how may question are there
+    points: summary.total, //total points
+    tiers: summary.tiers,
+    secondsLeft: saved
+      ? Math.max(0, Math.ceil((saved.deadline - now) / 1000))
+      : null,
+  };
 }
