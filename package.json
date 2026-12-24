@@ -12,7 +12,8 @@
     "start": "next start",
     "lint": "eslint",
     "import": "tsx --env-file=.env.local scripts/import-json.mts",
-    "export-misses": "tsx --env-file=.env.local scripts/export-misses.mts"
+    "export-misses": "tsx --env-file=.env.local scripts/export-misses.mts",
+    "apply-misses": "tsx --env-file=.env.local scripts/apply-misses.mts"
   },
   "dependencies": {
     "@upstash/ratelimit": "^2.2.4",
