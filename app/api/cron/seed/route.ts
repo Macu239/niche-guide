@@ -1,5 +1,5 @@
 import { tomorrowTaipei, yesterdayTaipei } from "@/lib/date";
-import { fillEmptySlots } from "@/lib/schedule";
+import { fillEmptySlots, releaseOld } from "@/lib/schedule";
 import { seedDay } from "@/lib/seed";
 import { flushMisses } from "@/lib/misses";
 import { flushCounts } from "@/lib/counts";
@@ -23,7 +23,10 @@ export async function GET(request: Request) {
 
   const tmr = tomorrowTaipei();
 
+  //reusing the questions
+  const released = await releaseOld(tmr);
   const schedule = await fillEmptySlots(tmr);
+
   const seed = await seedDay(tmr);
 
   const yesterday = yesterdayTaipei();
@@ -43,5 +46,5 @@ export async function GET(request: Request) {
     counts = [`failed: ${err instanceof Error ? err.message : String(err)}`];
   }
 
-  return Response.json({ date: tmr, schedule, seed, misses, counts });
+  return Response.json({ date: tmr, released, schedule, seed, misses, counts });
 }

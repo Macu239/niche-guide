@@ -42,6 +42,7 @@ export const questions = pgTable(
     text: text("text").notNull(),
     date: date("date"),
     slot: smallint("slot"),
+    lastPlayed: date("last_played"),   // NULL = never played
     total: integer("total").notNull().default(0),
   },
   (t) => [

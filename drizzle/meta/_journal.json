@@ -29,6 +29,13 @@
       "when": 1798055720708,
       "tag": "0003_low_tyrannus",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798139633543,
+      "tag": "0004_last_garia",
+      "breakpoints": true
     }
   ]
 }
