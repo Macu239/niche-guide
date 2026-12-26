@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { todayTaipei } from "@/lib/date";
-import Header from "@/components/Header";
+import Home from "@/components/Home";
 import { readPlayerId } from "@/lib/player";
 import { qkeys, SLOTS } from "@/lib/keys";
 import { redis } from "@/lib/redis";
@@ -25,16 +25,11 @@ async function TodayHome() {
   const slots = texts
     .map((text, i) => (text === null ? null : i + 1))
     .filter((s) => s !== null);
-  // step 4: render <HomeClient date={date} slots={slots} played={played} /> instead
-  return (
-    <main className="page">
-      <Header date={date} />
-    </main>
-  );
+  return <Home date={date} slots={slots} played={played} />;
 }
 
 /** The homepage. The loading line keeps the layout steady while Redis answers. */
-export default function Home() {
+export default function HomePage() {
   return (
     <Suspense
       fallback={

@@ -255,7 +255,8 @@ export function topoMap(tiers: number[]): TopoMap {
     }
   }
   const last = pts[pts.length - 1];
-  const ahead = f < 4 && pts.length > 1 ? `M${r1(last[0])} ${r1(last[1])} L${MAP.cx} ${MAP.cy}` : null;
+  // the dotted way on toward the core; on a blank map it runs straight in from the trailhead
+  const ahead = f < 4 ? `M${r1(last[0])} ${r1(last[1])} L${MAP.cx} ${MAP.cy}` : null;
 
   return { prims, labels, stops, route, arrows, ahead, start, furthest: f };
 }

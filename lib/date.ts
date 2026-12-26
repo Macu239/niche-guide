@@ -1,4 +1,27 @@
 const DAY_MS = 24 * 60 * 60 * 1000;
+const TAIPEI_OFFSET_MS = 8 * 60 * 60 * 1000; // UTC+8, no daylight saving
+
+/** 第 1 期. Placeholder: the first day with a full schedule; replace with the real launch day. */
+export const LAUNCH_DATE = "2026-12-20";
+
+/**
+ * The issue number of a day: days since LAUNCH_DATE, plus one.
+ * @example issueNumber("2026-12-25") // 6
+ * @param date - The Taipei date (YYYY-MM-DD).
+ * @returns The issue number, 1 on launch day.
+ */
+export function issueNumber(date: string): number {
+  return Math.round((Date.parse(date) - Date.parse(LAUNCH_DATE)) / DAY_MS) + 1;
+}
+
+/**
+ * Seconds left until the next Taipei midnight, when the next day's questions open.
+ * @param now - The current time in ms.
+ * @returns Whole seconds, 1..86400.
+ */
+export function secondsToTaipeiMidnight(now: number): number {
+  return Math.ceil((DAY_MS - ((now + TAIPEI_OFFSET_MS) % DAY_MS)) / 1000);
+}
 
 /**
  * Formats a moment as a Taipei calendar date.
