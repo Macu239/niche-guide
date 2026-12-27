@@ -79,7 +79,7 @@ expected_count: 60
 3. **Estimates popularity priors** by having an LLM score how likely a typical Taiwanese player is to think of each answer.
 4. **Writes a JSON answer bank**, which I review and import into Postgres.
 
-Steps 2 and 3 can run on the Groq API, or locally in Claude Code with `--claude`: the script writes the answer list to `pipeline/work/`, Claude Code fills in aliases and a popularity ranking following [`pipeline/CLAUDE_LLM_PROMPT.md`](pipeline/CLAUDE_LLM_PROMPT.md), and a second run turns the ranking into Zipf priors.
+Steps 2 and 3 can run on the Groq API, or locally in Claude Code with `--claude`: the script writes the answer list to `pipeline/work/`, Claude Code fills in aliases and a popularity ranking following [`pipeline/prompts/CLAUDE_LLM_PROMPT.md`](pipeline/prompts/CLAUDE_LLM_PROMPT.md), and a second run turns the ranking into Zipf priors.
 
 After launch, any guess that 3 or more players typed but that isn't on the list will be sent to an LLM each night, and valid ones get added to the list after review (planned).
 

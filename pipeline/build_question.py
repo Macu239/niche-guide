@@ -7,7 +7,7 @@ import os
 import json
 
 topic_path = sys.argv[1]
-# --claude: Claude Code writes the aliases + ranking (see CLAUDE_LLM_PROMPT.md) instead of Groq
+# --claude: Claude Code writes the aliases + ranking (see prompts/CLAUDE_LLM_PROMPT.md) instead of Groq
 use_claude = "--claude" in sys.argv[2:]
 with open(topic_path, encoding="utf-8") as f:
     topic = yaml.safe_load(f)
@@ -74,7 +74,7 @@ if use_claude:
             json.dump({"question": topic["question"], "suffix": suffix, "names": sorted(all_names)},
                       f, ensure_ascii=False, indent=2)
         print("wrote", names_path)
-        raise SystemExit(f"next: ask Claude Code to 'Read pipeline/CLAUDE_LLM_PROMPT.md and do {stem}', "
+        raise SystemExit(f"next: ask Claude Code to 'Read pipeline/prompts/CLAUDE_LLM_PROMPT.md and do {stem}', "
                          f"then rerun this command")
     # step 2: read what Claude Code wrote and check it covers every answer exactly once
     with open(llm_path, encoding="utf-8") as f:

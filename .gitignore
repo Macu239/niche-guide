@@ -54,8 +54,6 @@ pipeline/sources/
 __pycache__/
 *.pyc
 
-REVIEW_PROMPT.md
 pipeline/work/
 pipeline/staging/
-pipeline/CLAUDE_LLM_PROMPT.md
-GENERATE_QUESTIONS_PROMPT.md
+pipeline/prompts/
