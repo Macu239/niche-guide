@@ -1,12 +1,12 @@
 const DAY_MS = 24 * 60 * 60 * 1000;
 const TAIPEI_OFFSET_MS = 8 * 60 * 60 * 1000; // UTC+8, no daylight saving
 
-/** 第 1 期. Placeholder: the first day with a full schedule; replace with the real launch day. */
-export const LAUNCH_DATE = "2026-12-20";
+/** 第 1 期: the Threads launch day. */
+export const LAUNCH_DATE = "2026-12-28";
 
 /**
  * The issue number of a day: days since LAUNCH_DATE, plus one.
- * @example issueNumber("2026-12-25") // 6
+ * @example issueNumber("2026-12-30") // 3
  * @param date - The Taipei date (YYYY-MM-DD).
  * @returns The issue number, 1 on launch day.
  */

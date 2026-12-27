@@ -174,7 +174,12 @@ export default function Home({
 
       <footer className="home-foot">
         <span className="home-foot__note">新題目在台灣時間午夜 12 點上架</span>
-        <span>Inspired by Krillion · 非商業學習專案</span>
+        <span className="home-foot__credit">
+          Inspired by Krillion · 非商業學習專案
+          <Link href="/privacy" className="home-foot__link">
+            隱私
+          </Link>
+        </span>
       </footer>
     </div>
   );
