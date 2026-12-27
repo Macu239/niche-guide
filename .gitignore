@@ -56,5 +56,6 @@ __pycache__/
 
 REVIEW_PROMPT.md
 pipeline/work/
+pipeline/staging/
 pipeline/CLAUDE_LLM_PROMPT.md
 GENERATE_QUESTIONS_PROMPT.md
