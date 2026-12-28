@@ -17,18 +17,19 @@ const files = readdirSync(dir)
   .sort();
 
 for (const file of files) {
-  const question_JSON = JSON.parse(readFileSync(`${dir}/${file}`, "utf8")) as QuestionFile;
+  const question_JSON = JSON.parse(
+    readFileSync(`${dir}/${file}`, "utf8"),
+  ) as QuestionFile;
 
+  //checking priors, have to be < 1
   const EPS = 1e-9;
-  const sum = question_JSON.answers.reduce(
-    (s, a) => s + a.prior,
-    0,
-  );
+  const sum = question_JSON.answers.reduce((s, a) => s + a.prior, 0);
   if (sum > 1 + EPS) {
     console.warn(`File ${file} has answers with total prior > 1`);
     continue;
   }
 
+  //chekcing wether the question already exist on the database
   const existing = await db
     .select({ id: questions.id })
     .from(questions)
@@ -40,27 +41,37 @@ for (const file of files) {
 
   try {
     await db.transaction(async (tx) => {
+      // insert the question
       const [q] = await tx
         .insert(questions)
         .values({ text: question_JSON.question, date: null, slot: null })
-        .returning({ id: questions.id }); // insert the question
+        .returning({ id: questions.id });
+
+      const a = await tx
+        .insert(answers)
+        .values(
+          question_JSON.answers.map((ans) => ({
+            qid: q.id,
+            canonical: ans.canonical,
+            prior: ans.prior,
+          })),
+        )
+        .returning({ id: answers.id, canonical: answers.canonical });
+
+      const idByCanonical = new Map(a.map((r) => [r.canonical, r.id]));
+
+      const aliasObj: (typeof aliases.$inferInsert)[] = []; //optimizing for inserting
 
       for (const ans of question_JSON.answers) {
         const seen = new Set<string>();
 
-        const [a] = await tx
-          .insert(answers)
-          .values({ qid: q.id, canonical: ans.canonical, prior: ans.prior })
-          .returning({ id: answers.id });
-
         for (const alias of [ans.canonical, ...ans.aliases]) {
           const n = normalize(alias);
-
           if (seen.has(n)) continue;
           seen.add(n);
 
-          await tx.insert(aliases).values({
-            aid: a.id,
+          aliasObj.push({
+            aid: idByCanonical.get(ans.canonical)!,
             qid: q.id,
             alias: alias,
             normalized: n,
@@ -68,6 +79,8 @@ for (const file of files) {
           });
         }
       }
+
+      await tx.insert(aliases).values(aliasObj);
     });
     console.log(`imported ${file}`);
   } catch (err) {
