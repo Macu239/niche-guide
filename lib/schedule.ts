@@ -52,7 +52,7 @@ export async function fillEmptySlots(date: string): Promise<string[]> {
   const [{ n }] = await db
     .select({ n: count() })
     .from(questions)
-    .where(unusedAndReady);
+    .where(and(unusedAndReady, isNull(questions.lastPlayed)));
   if (n < LOW_POOL) out.push(`warning: only ${n} unused questions left`);
 
   return out;
