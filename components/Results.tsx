@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import TrailMap from "./trail/TrailMap";
 import { summarize, type DayQuestion, type Outcome } from "@/lib/progress";
 import { TIER_INFO } from "@/lib/tiers";
+import { SITE_URL } from "@/lib/site";
 
 type Rank = { total: number; beat: number; withBots: boolean };
 
@@ -23,12 +24,12 @@ export function shareText(date: string, tiers: number[], total: number, max: num
     const cells = [0, 1, 2, 3, 4].map((k) => (t >= 0 && k <= t ? "■" : "□")).join("");
     return `${i + 1} ${name.padEnd(3, "　")} ${cells}`;
   });
-  return [`小眾生存指南 ${m}/${d}  ${total}/${max}`, ...rows, "niche-guide.vercel.app"].join("\n");
+  return [`小眾生存指南 ${m}/${d}  ${total}/${max}`, ...rows, SITE_URL].join("\n");
 }
 
 /**
  * Today's results. The map comes first and is the largest thing on the page; the furthest stop is
- * selected by default. Then 今日發現, the list of today's accepted answers, and the share link.
+ * selected by default, with the score, rank and share button above it. Then 今日發現, the list of today's accepted answers.
  * Score, 最遠, map shading, stops and rows all derive from `summarize(results)`.
  * @param date - The Taipei date.
  * @param questions - Today's questions.
@@ -57,15 +58,26 @@ export default function Results({ date, questions, results }: { date: string; qu
   const sq = results[sel];
   const st = tiers[sel];
 
-  /** Copies (or shares, where the phone offers it) the spoiler-free route text. */
+  /**
+   * Opens the share sheet where the device has one, otherwise copies the spoiler-free route text.
+   * 已複製 only appears after a copy: the share sheet shows its own result.
+   */
   async function share() {
     const text = shareText(date, tiers, total, max);
+    if (navigator.share) {
+      try {
+        await navigator.share({ text });
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") return; // the player closed the sheet
+        // any other failure (e.g. sharing not allowed here): fall through to copying
+      }
+    }
     try {
-      if (navigator.share) await navigator.share({ text });
-      else await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(text);
       setCopied(true);
     } catch {
-      /* the player closed the share sheet */
+      /* no clipboard access: nothing to confirm */
     }
   }
 
@@ -90,6 +102,12 @@ export default function Results({ date, questions, results }: { date: string; qu
               {rank.withBots && "（含模擬基準：今天真人玩家還不到 50 位）"}
             </p>
           )}
+          <button type="button" onClick={share} className="btn results__share">
+            分享結果
+          </button>
+          <p role="status" className="results__copied">
+            {copied ? "已複製" : ""}
+          </p>
           <h2 id="map-title" className="visually-hidden">
             今日探索地圖
           </h2>
@@ -140,14 +158,6 @@ export default function Results({ date, questions, results }: { date: string; qu
                 </div>
               ),
             )}
-            <div className="found__actions">
-              <button type="button" onClick={share} className="link-btn">
-                複製路線
-              </button>
-              <span role="status" className="copied">
-                {copied ? "已複製" : ""}
-              </span>
-            </div>
           </section>
         </div>
       </div>

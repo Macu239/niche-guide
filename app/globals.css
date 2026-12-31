@@ -816,6 +816,26 @@ body {
   color: var(--color-ink);
 }
 
+/* 分享結果: the main action after a day, so it sits right under the score, full width */
+.results__share {
+  width: 100%;
+  margin-top: 0.875rem;
+}
+
+.results__share:hover {
+  background: color-mix(in srgb, var(--color-ink) 86%, var(--color-paper));
+}
+
+/* 已複製: reserved height, so the map doesn't jump when it appears */
+.results__copied {
+  min-height: 1.25rem;
+  margin-top: 0.25rem;
+  text-align: center;
+  font-size: var(--text-meta);
+  line-height: 1.25rem;
+  color: var(--color-ink-2);
+}
+
 /* The selected stop, under the map */
 .stop {
   display: flex;
@@ -902,18 +922,6 @@ body {
   font-family: var(--font-serif);
   font-size: var(--text-meta);
   color: var(--color-ink-2);
-}
-
-.found__actions {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  margin-top: 0.25rem;
-}
-
-.copied {
-  font-size: var(--text-sm);
-  font-weight: 700;
 }
 
 .results__next {
