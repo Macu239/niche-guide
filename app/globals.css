@@ -939,6 +939,27 @@ body {
   color: var(--color-ink-2);
 }
 
+/* 玩家 · 最近 14 天: daily counts above the question list */
+.admin-stats {
+  margin-top: 1.5rem;
+  border-top: 2px solid var(--color-ink);
+}
+
+.admin-stats__title {
+  padding: 0.75rem 0 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.admin-stats__table {
+  max-width: 32rem;
+}
+
+.admin-stats__table .num {
+  width: 6rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .admin-day {
   margin-top: 1.5rem;
   border-top: 2px solid var(--color-ink);

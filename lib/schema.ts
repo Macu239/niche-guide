@@ -137,3 +137,15 @@ export const misses = pgTable(
   },
   (t) => [unique().on(t.qid, t.guess)],
 );
+
+/** daily_stats
+ *   date       date PK            -- Taipei day
+ *   finishers  int NOT NULL       -- people who finished all questions that day
+ *   returned   int NOT NULL       -- of those, people who also finished the day before
+ * Counts only: no player ids. Written once a day by the cron for yesterday (lib/stats.ts).
+ */
+export const dailyStats = pgTable("daily_stats", {
+  date: date("date").primaryKey(),
+  finishers: integer("finishers").notNull(),
+  returned: integer("returned").notNull(),
+});

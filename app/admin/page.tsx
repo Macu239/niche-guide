@@ -1,16 +1,17 @@
 // app/admin/page.tsx
 import { db } from "@/lib/db";
-import { questions, answers, misses } from "@/lib/schema";
+import { questions, answers, misses, dailyStats } from "@/lib/schema";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { toggleApproved, ignoreMiss, aliasMiss } from "./action";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { isAdmin } from "@/lib/admin-auth";
-import { todayTaipei } from "@/lib/date";
+import { addDays, todayTaipei } from "@/lib/date";
 import { and, desc, eq, gte } from "drizzle-orm";
 
 const MIN_COUNT = 1; // raise later after real misses counts.
+const STATS_DAYS = 14; // rows in the 玩家 table
 
 type Question = typeof questions.$inferSelect;
 type Answer = typeof answers.$inferSelect;
@@ -150,6 +151,46 @@ function QuestionBlock({
 }
 
 /**
+ * The last STATS_DAYS rows of daily_stats, newest first. 回訪率 = returned / the day before's finishers,
+ * a dash when the day before has no row or no finishers.
+ */
+async function DailyStatsTable() {
+  if (!isAdmin((await headers()).get("authorization"))) notFound();
+  await connection();
+  // one extra row, so the oldest shown day still has its day before
+  const rows = await db.select().from(dailyStats).orderBy(desc(dailyStats.date)).limit(STATS_DAYS + 1);
+  if (rows.length === 0) return <p className="muted">還沒有每日數據</p>;
+
+  const finishersOn = new Map(rows.map((r) => [r.date, r.finishers]));
+
+  return (
+    <table className="admin-table admin-stats__table">
+      <thead>
+        <tr>
+          <th scope="col">日期</th>
+          <th scope="col" className="num">玩完</th>
+          <th scope="col" className="num">前一天也玩</th>
+          <th scope="col" className="num">回訪率</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.slice(0, STATS_DAYS).map((r) => {
+          const prev = finishersOn.get(addDays(r.date, -1));
+          return (
+            <tr key={r.date}>
+              <td>{r.date}</td>
+              <td className="num">{r.finishers}</td>
+              <td className="num">{r.returned}</td>
+              <td className="num">{prev ? `${Math.round((r.returned / prev) * 100)}%` : "—"}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
+/**
  * Loads every question with its answers and pending misses, grouped by day (newest first),
  * unscheduled questions last. Days from today on, and days with pending misses, start open.
  */
@@ -219,7 +260,7 @@ async function QuestionList() {
 }
 
 /**
- * The admin page: a review list of every question, its answers and its pending misses.
+ * The admin page: the daily player counts, then a review list of every question, its answers and its pending misses.
  */
 export default async function AdminPage() {
   return (
@@ -227,6 +268,14 @@ export default async function AdminPage() {
       <header className="site-header">
         <span className="site-header__name">小眾生存指南 · 管理</span>
       </header>
+      <section className="admin-stats" aria-labelledby="admin-stats-title">
+        <h2 id="admin-stats-title" className="admin-stats__title">
+          玩家 · 最近 {STATS_DAYS} 天
+        </h2>
+        <Suspense fallback={<p className="muted">載入中…</p>}>
+          <DailyStatsTable />
+        </Suspense>
+      </section>
       <Suspense fallback={<p className="muted">載入中…</p>}>
         <QuestionList />
       </Suspense>

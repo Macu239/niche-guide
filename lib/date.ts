@@ -58,3 +58,14 @@ export function tomorrowTaipei(): string {
 export function yesterdayTaipei(): string {
   return taipeiDate(new Date(Date.now() - DAY_MS));
 }
+
+/**
+ * Moves a calendar date by whole days. Pure date math, no time zone involved.
+ * @example addDays("2027-01-01", -1) // "2026-12-31"
+ * @param date - A date as YYYY-MM-DD.
+ * @param n - Days to add; negative goes back.
+ * @returns The new date as YYYY-MM-DD.
+ */
+export function addDays(date: string, n: number): string {
+  return new Date(Date.parse(date) + n * DAY_MS).toISOString().slice(0, 10);
+}
